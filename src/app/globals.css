@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum-50: #FAF5F7;
+  --color-plum-100: #F3E9EE;
+  --color-plum-200: #E6D2DC;
+  --color-plum-300: #D3B2C3;
+  --color-plum-400: #B78CA3;
+  --color-plum-500: #976580;
+  --color-plum-600: #7A4B63;
+  --color-plum-700: #6E3D52;
+  --color-plum-800: #5D3346;
+  --color-plum-900: #462534;
+  --color-plum-950: #2B141F;
+
+  --color-charcoal: #1A1A1A;
+  --color-stone-border: #EAE6DF;
+  --color-warm-bg: #FAF8F8;
+  --color-warm-alt: #F7F4F4;
+  --color-muted-slate: #777777;
+
+  --font-serif: var(--font-cormorant), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --primary-plum: #7A4B63;
+  --primary-plum-hover: #5D3346;
+  --charcoal: #1A1A1A;
+  --stone-border: #EAE6DF;
+  --warm-bg: #FAF8F8;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom smooth luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F4F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D3B2C3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7A4B63;
+}
+
+/* Fluid responsive typography utilities */
+.font-serif-luxury {
+  font-family: var(--font-cormorant), "Playfair Display", Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
