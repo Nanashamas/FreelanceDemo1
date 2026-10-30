@@ -350,16 +350,16 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const FAQS = [
+  // {
+  //   question: 'Is Rosalie really 100% pure silk?',
+  //   answer: 'Yes, absolutely. Every Rosalie foulard is crafted from 100% genuine Mulberry silk twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
+  // },
   {
-    question: 'Is Rosalie really 100% pure silk?',
-    answer: 'Yes, absolutely. Every Rosalie foulard is crafted from 100% genuine Mulberry silk twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
-  },
-  {
-    question: 'Where are Rosalie scarves made?',
+    question: 'Where are the scarves made?',
     answer: 'Our scarves are proudly made in historic silk ateliers in Bursa, Turkey, renowned worldwide for centuries of silk weaving mastery, vibrant pigment stability, and delicate hand-rolled hems.',
   },
   {
-    question: 'What size are Rosalie scarves?',
+    question: 'What size are the scarves?',
     answer: 'Our signature foulard measures an expansive 145 cm × 145 cm (approx 57 × 57 inches). This generous size allows for diverse styling: full wrap headwear, draped shoulder stole, neck tie, or evening shawl.',
   },
   {
@@ -370,14 +370,14 @@ export const FAQS = [
     question: 'Will the color look exactly like the photos?',
     answer: 'We photograph all scarves under calibrated neutral studio lighting to accurately reflect the true tones and radiant silk sheen. Note that minor differences may occur depending on your screen settings.',
   },
-  {
-    question: 'How do I wash my Rosalie scarf?',
-    answer: 'We recommend dry cleaning or gentle hand-washing in cool water using gentle silk detergent. Never wring or bleach. Lay flat to dry away from direct sunlight, and iron gently on the reverse while slightly damp.',
-  },
-  {
-    question: 'Do you deliver across Lebanon?',
-    answer: 'Yes! We deliver door-to-door anywhere in Lebanon for a flat rate of $5. Deliveries arrive within 24 to 48 hours with cash-on-delivery or card payment options.',
-  },
+  // {
+  //   question: 'How do I wash my Rosalie scarf?',
+  //   answer: 'We recommend dry cleaning or gentle hand-washing in cool water using gentle silk detergent. Never wring or bleach. Lay flat to dry away from direct sunlight, and iron gently on the reverse while slightly damp.',
+  // },
+  // {
+  //   question: 'Do you deliver across Lebanon?',
+  //   answer: 'Yes! We deliver door-to-door anywhere in Lebanon for a flat rate of $5. Deliveries arrive within 24 to 48 hours with cash-on-delivery or card payment options.',
+  // },
   {
     question: 'Do you ship internationally?',
     answer: 'Yes! We ship across the world including Iraq ($15) and the United States ($30) with express door-to-door tracking via DHL and Aramex.',
@@ -394,16 +394,16 @@ export const FAQS = [
     question: 'What if I receive the wrong or damaged item?',
     answer: 'In the rare case of transit damage or shipment discrepancy, reach out to our WhatsApp concierge within 24 hours with photos, and we will immediately dispatch an expedited replacement.',
   },
-  {
-    question: 'Why is the scarf I wanted already sold out?',
-    answer: 'Our collections are produced in limited boutique batches to ensure unique exclusivity and immaculate craftsmanship. Popular patterns often sell out quickly.',
-  },
-  {
-    question: 'Will sold-out designs come back?',
-    answer: 'Some signature patterns are restocked seasonally, while limited artistic editions are permanently archived. You can click "Add to Wishlist" or message our WhatsApp team to be notified of re-releases.',
-  },
-  {
-    question: 'Can I shop through the Rosalie App?',
-    answer: 'Yes! Download the Rosalie Foulard App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
-  },
+  // {
+  //   question: 'Why is the scarf I wanted already sold out?',
+  //   answer: 'Our collections are produced in limited boutique batches to ensure unique exclusivity and immaculate craftsmanship. Popular patterns often sell out quickly.',
+  // },
+  // {
+  //   question: 'Will sold-out designs come back?',
+  //   answer: 'Some signature patterns are restocked seasonally, while limited artistic editions are permanently archived. You can click "Add to Wishlist" or message our WhatsApp team to be notified of re-releases.',
+  // },
+  // {
+  //   question: 'Can I shop through the Rosalie App?',
+  //   answer: 'Yes! Download the Rosalie Foulard App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
+  // },
 ];

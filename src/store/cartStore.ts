@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem, Product, ShippingZone, Variant } from '@/types/product';
 import { SHIPPING_ZONES } from '@/data/products';
+import { STORE_FEATURES } from '@/config/features';
 
 interface CartState {
   items: CartItem[];
@@ -54,12 +55,10 @@ export const useCartStore = create<CartState>()(
           if (existingIndex > -1) {
             const updated = [...state.items];
             const currentQty = updated[existingIndex].quantity;
-            // حصر الكمية بحيث لا تتجاوز المخزون الأقصى
             updated[existingIndex].quantity = Math.min(currentQty + quantity, maxStock);
             return { items: updated, isOpen: true };
           }
 
-          // إضافة عنصر جديد بعد التأكد من عدم تجاوز المخزون الأقصى
           const initialQty = Math.min(Math.max(1, quantity), maxStock);
           return {
             items: [...state.items, { product, selectedVariant: variant, quantity: initialQty }],
@@ -86,7 +85,6 @@ export const useCartStore = create<CartState>()(
           items: state.items.map((item) => {
             if (item.product.id === productId && item.selectedVariant.id === variantId) {
               const maxStock = getMaxStock(item.product, item.selectedVariant);
-              // تقييد الكمية بين 1 والحد الأقصى للمخزون
               const clampedQty = Math.min(Math.max(1, quantity), maxStock);
               return { ...item, quantity: clampedQty };
             }
@@ -107,11 +105,18 @@ export const useCartStore = create<CartState>()(
         return get().items.reduce((total, item) => total + item.quantity, 0);
       },
 
+      // حساب كلفة الشحن وفقاً لتفعيل الميزة
       getShippingCost: () => {
         const subtotal = get().getSubtotal();
-        if (subtotal >= get().freeShippingThreshold || subtotal === 0) {
+        if (subtotal === 0) {
           return 0;
         }
+
+        // لا يُحسب الشحن مجانياً فوق 150$ إلا إذا كانت الميزة مفعّلة في STORE_FEATURES
+        if (STORE_FEATURES.enableFreeShippingProgressBar && subtotal >= get().freeShippingThreshold) {
+          return 0;
+        }
+
         return get().selectedShippingZone.rate;
       },
 

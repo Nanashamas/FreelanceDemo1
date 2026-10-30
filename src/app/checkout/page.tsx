@@ -55,6 +55,8 @@ export default function CheckoutPage() {
   const [appliedDiscount, setAppliedDiscount] = useState<{
     code: string;
     type: 'fixed' | 'percent';
+    discount_percentage?: number;
+    percentage?: number;
     value: number;
     amount: number;
   } | null>(null);
@@ -142,6 +144,7 @@ export default function CheckoutPage() {
           type: discountType,
           value: discountVal,
           amount: computedAmount,
+          discount_percentage: Number(data.discount_percentage),
         });
       } else {
         setDiscountError('Discount service is temporarily unavailable.');
@@ -559,20 +562,26 @@ export default function CheckoutPage() {
                   )}
 
                   {appliedDiscount && (
-                    <div className="mt-2 flex items-center justify-between text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
-                      <span className="flex items-center gap-1 font-semibold">
-                        <Tag className="w-3.5 h-3.5" />
-                        Code {appliedDiscount.code} applied (-${discountAmount.toFixed(2)})
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setAppliedDiscount(null)}
-                        className="text-stone-400 hover:text-stone-700 text-xs font-mono"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  )}
+  <div className="mt-2 flex items-center justify-between text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
+    <span className="flex items-center gap-1 font-semibold">
+      <Tag className="w-3.5 h-3.5" />
+      <span>
+        Code {appliedDiscount.code} applied{' '}
+        <span className="font-normal">
+          ({appliedDiscount.discount_percentage ?? appliedDiscount.percentage}% off • -${discountAmount.toFixed(2)})
+        </span>
+      </span>
+    </span>
+    <button
+      type="button"
+      onClick={() => setAppliedDiscount(null)}
+      className="text-stone-400 hover:text-stone-700 text-xs font-mono px-1"
+      aria-label="Remove discount code"
+    >
+      ✕
+    </button>
+  </div>
+)}
                 </div>
 
                 {/* Financial Breakdown matching Screenshot 1 */}

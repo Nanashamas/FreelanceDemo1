@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { FAQS } from '@/data/products';
 import { ChevronDown, MessageCircle } from 'lucide-react';
+import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
+import { STORE_FEATURES } from '@/config/features';
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -32,30 +33,84 @@ export interface InstagramItem {
   alt?: string;
 }
 
+export interface InstagramData {
+  handle?: string;
+  url?: string;
+  posts?: InstagramItem[];
+}
+
 interface FooterProps {
+  instagramData?: InstagramData;
   instagramPosts?: InstagramItem[];
 }
 
-export default function Footer({ instagramPosts = [] }: FooterProps) {
+export default function Footer({ instagramData: propData }: FooterProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
+  // إعدادات افتراضية
+  const [data, setData] = useState<InstagramData>({
+    handle: propData?.handle || '@rosalie.foulard.lb',
+    url: propData?.url || 'https://instagram.com/rosalie.foulard.lb',
+    posts: propData?.posts || [],
+  });
+
+  // جلب إعدادات الإنستغرام تلقائياً من Supabase ليعمل في كل صفحات الموقع
+  useEffect(() => {
+    async function loadInstagramSettings() {
+      if (!isSupabaseConfigured) return;
+      try {
+        const { data: row, error } = await supabase
+          .from('site_settings')
+          .select('value')
+          .eq('key', 'instagram_posts')
+          .single();
+
+        if (!error && row?.value) {
+          let val = row.value;
+          if (typeof val === 'string') {
+            try {
+              val = JSON.parse(val);
+            } catch (e) {
+              console.error('Failed to parse json', e);
+            }
+          }
+
+          if (Array.isArray(val)) {
+            setData((prev) => ({ ...prev, posts: val }));
+          } else if (typeof val === 'object' && val !== null) {
+            setData({
+              handle: val.handle || '@rosalie.foulard.lb',
+              url: val.url || 'https://instagram.com/rosalie.foulard.lb',
+              posts: Array.isArray(val.posts) ? val.posts : [],
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Error loading instagram settings:', err);
+      }
+    }
+
+    loadInstagramSettings();
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
 
-  // في حال كان الجدول فارغاً نستخدم هذه الصور كـ Fallback مؤقت
+  const clientHandle = data.handle || '@rosalie.foulard.lb';
+  const clientUrl = data.url || 'https://instagram.com';
+
   const defaultInstagramImages: InstagramItem[] = [
-    { id: 1, img: '/images/social/insta-1.webp', link: 'https://instagram.com/rosalie.foulard.lb', alt: 'Rosalie silk foulard' },
-    { id: 2, img: '/images/social/insta-2.webp', link: 'https://instagram.com/rosalie.foulard.lb', alt: 'Rosalie silk scarf' },
-    { id: 3, img: '/images/social/insta-3.webp', link: 'https://instagram.com/rosalie.foulard.lb', alt: 'Rosalie silk foulard styling' },
-    { id: 4, img: '/images/social/insta-4.webp', link: 'https://instagram.com/rosalie.foulard.lb', alt: 'Rosalie luxury foulard' },
+    { id: 1, img: '/images/social/insta-1.webp', link: clientUrl, alt: 'Silk foulard 1' },
+    { id: 2, img: '/images/social/insta-2.webp', link: clientUrl, alt: 'Silk foulard 2' },
+    { id: 3, img: '/images/social/insta-3.webp', link: clientUrl, alt: 'Silk foulard 3' },
   ];
 
-  const displayImages = instagramPosts.length > 0 ? instagramPosts : defaultInstagramImages;
+  const activePosts = data.posts && data.posts.length > 0 ? data.posts : defaultInstagramImages;
 
   return (
     <footer className="w-full bg-white border-t border-[#EAE6DF] mt-auto">
-      {/* 1. Dynamic Instagram Showcase Block from Supabase */}
+      {/* سكشن الإنستغرام الديناميكي */}
       <section className="py-16 bg-[#FAF8F8] border-b border-[#EAE6DF]">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md mb-3 transform hover:scale-105 transition-transform">
@@ -68,20 +123,21 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
           <h2 className="font-serif text-3xl md:text-4xl text-[#1A1A1A] tracking-wider mt-1 mb-2 font-light">
             FOLLOW US
           </h2>
+
           <a
-            href="https://instagram.com/rosalie.foulard.lb"
+            href={clientUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs md:text-sm text-stone-500 hover:text-[#7A4B63] tracking-widest font-mono mb-8 transition-colors"
           >
-            @rosalie.foulard.lb
+            {clientHandle}
           </a>
 
-          {/* Dynamic Grid: يقرأ الصور والروابط من Supabase */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto mb-8">
-            {displayImages.map((item, idx) => {
+          {/* شبكة الصور */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5 max-w-4xl mx-auto mb-8">
+            {activePosts.map((item, idx) => {
               const imageSrc = item.img || item.src || '/images/hero/hero-banner.webp';
-              const targetLink = item.link || 'https://instagram.com/rosalie.foulard.lb';
+              const targetLink = item.link || clientUrl;
 
               return (
                 <a
@@ -89,13 +145,14 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
                   href={targetLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative aspect-square rounded-xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm block"
+                  className="group relative aspect-square rounded-2xl overflow-hidden bg-stone-200 border border-stone-200 shadow-sm block"
                 >
                   <Image
                     src={imageSrc}
-                    alt={item.alt || `Rosalie silk foulard post ${idx + 1}`}
+                    alt={item.alt || `Instagram post ${idx + 1}`}
                     fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-[#7A4B63]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <InstagramIcon className="w-8 h-8 text-white drop-shadow" />
@@ -106,7 +163,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
           </div>
 
           <a
-            href="https://instagram.com/rosalie.foulard.lb"
+            href={clientUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#7A4B63] text-white text-xs font-medium tracking-widest uppercase transition-all shadow-md hover:shadow-lg"
@@ -118,7 +175,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
         </div>
       </section>
 
-      {/* 2. Expandable FAQ Accordion */}
+      {/* FAQ */}
       <section id="faq" className="py-16 max-w-4xl mx-auto px-4">
         <div className="text-center mb-10">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#7A4B63] uppercase">
@@ -127,9 +184,9 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
           <h2 className="font-serif text-3xl md:text-4xl text-[#1A1A1A] font-light mt-1">
             Frequently Asked Questions
           </h2>
-          <p className="text-xs md:text-sm text-stone-500 mt-2">
+          {/* <p className="text-xs md:text-sm text-stone-500 mt-2">
             Everything you need to know about our Turkish silk foulards, care routines, and express shipping.
-          </p>
+          </p> */}
         </div>
 
         <div className="divide-y divide-[#EAE6DF] border-y border-[#EAE6DF]">
@@ -159,8 +216,8 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
         </div>
       </section>
 
-      {/* 3. Social Media Pill Badges */}
-      <section id="about-rosalie" className="py-12 bg-[#FAF8F8] border-t border-[#EAE6DF]">
+      {/* Social Media Badges */}
+      <section id="about" className="py-12 bg-[#FAF8F8] border-t border-[#EAE6DF]">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#7A4B63] uppercase mb-2">
             FOLLOW US
@@ -171,7 +228,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
             <a
-              href="https://instagram.com/rosalie.foulard.lb"
+              href={clientUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
@@ -183,7 +240,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
             </a>
 
             <a
-              href="https://facebook.com/rosaliefoulard"
+              href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
@@ -195,7 +252,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
             </a>
 
             <a
-              href="https://tiktok.com/@rosaliefoulard"
+              href="https://tiktok.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
@@ -216,7 +273,8 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
         </div>
       </section>
 
-      {/* Floating WhatsApp Quick Order Button برقمك الفعلي */}
+      {/* WhatsApp Button */}
+      {STORE_FEATURES.enableWhatsAppButton && (
       <a
         href="https://wa.me/96171054537?text=Hello%20Rosalie%20Foulard%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20silk%20scarf."
         target="_blank"
@@ -230,6 +288,7 @@ export default function Footer({ instagramPosts = [] }: FooterProps) {
           Order via WhatsApp Concierge
         </span>
       </a>
+      )}
     </footer>
   );
 }

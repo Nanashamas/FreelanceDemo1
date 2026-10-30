@@ -14,6 +14,10 @@ import { Product } from '@/types/product';
 import { STORE_FEATURES } from '@/config/features';
 import { ArrowRight } from 'lucide-react';
 
+// إجبار Next.js على جلب البيانات الحية دائماً ومنع تخزين كاش قديم
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function HomePage() {
   let productsList: Product[] = [];
   let heroSettings = {
@@ -25,27 +29,67 @@ export default async function HomePage() {
     button_text: 'SHOP NOW',
     button_link: '#our-scarves',
   };
-  let instagramPosts: any[] = [];
+
+  // إعدادات الإنستغرام الافتراضية
+  let instagramData: {
+    handle: string;
+    url: string;
+    posts: Array<{
+      id?: number | string;
+      img?: string;
+      src?: string;
+      link?: string;
+      alt?: string;
+    }>;
+  } = {
+    handle: '@rosalie.foulard.lb',
+    url: 'https://instagram.com/rosalie.foulard.lb',
+    posts: [],
+  };
 
   if (isSupabaseConfigured) {
     try {
-      const { data: settingsData } = await supabase
+      const { data: settingsData, error: settingsError } = await supabase
         .from('site_settings')
         .select('key, value');
 
-      if (settingsData) {
-        const heroBannerRecord = settingsData.find((s) => s.key === 'hero_banner')?.value;
-        if (heroBannerRecord) {
-          heroSettings = { ...heroSettings, ...heroBannerRecord };
+      if (settingsError) {
+        console.error('Supabase settings query error:', settingsError);
+      }
+
+      if (settingsData && settingsData.length > 0) {
+        // 1. جلب إعدادات الهيرو بانر
+        const heroRecord = settingsData.find((s) => s.key === 'hero_banner')?.value;
+        if (heroRecord) {
+          const parsedHero = typeof heroRecord === 'string' ? JSON.parse(heroRecord) : heroRecord;
+          heroSettings = { ...heroSettings, ...parsedHero };
         }
 
+        // 2. جلب إعدادات الإنستغرام بمرونة وأمان كامل
         const igRecord = settingsData.find((s) => s.key === 'instagram_posts')?.value;
-        if (igRecord && Array.isArray(igRecord)) {
-          instagramPosts = igRecord;
+        if (igRecord) {
+          let parsedIg = igRecord;
+          if (typeof parsedIg === 'string') {
+            try {
+              parsedIg = JSON.parse(parsedIg);
+            } catch (err) {
+              console.error('Failed to parse instagram_posts JSON string:', err);
+            }
+          }
+
+          if (Array.isArray(parsedIg)) {
+            instagramData.posts = parsedIg;
+          } else if (typeof parsedIg === 'object' && parsedIg !== null) {
+            instagramData = {
+              handle: parsedIg.handle || instagramData.handle,
+              url: parsedIg.url || instagramData.url,
+              posts: Array.isArray(parsedIg.posts) ? parsedIg.posts : [],
+            };
+          }
         }
       }
     } catch (e) {
-      console.warn('Could not load site_settings, using defaults');
+      console.error('Could not load site_settings from Supabase:', e);
     }
 
     const { data: products, error } = await supabase
@@ -120,7 +164,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 2. Section: "OUR SCARVES" (سحب بالموبايل + 4 بالكمبيوتر + زر SEE ALL للجميع) */}
+        {/* 2. Section: "OUR SCARVES" */}
         <section id="our-scarves" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
           <div className="flex items-center justify-between mb-8">
             <div>
@@ -154,7 +198,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. Section: "NEW ARRIVALS" (سحب بالموبايل + 4 بالكمبيوتر + زر SEE ALL للجميع) */}
+        {/* 3. Section: "NEW ARRIVALS" */}
         {newArrivals.length > 0 && (
           <section id="new-arrivals" className="py-14 bg-[#FAF8F8] border-y border-[#EAE6DF] overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,9 +207,9 @@ export default async function HomePage() {
                   <h2 className="font-serif text-2xl md:text-4xl font-light text-[#1A1A1A] tracking-wider uppercase">
                     NEW ARRIVALS
                   </h2>
-                  <p className="text-xs text-stone-500 font-light mt-0.5">
+                  {/* <p className="text-xs text-stone-500 font-light mt-0.5">
                     Newly released seasonal botanical patterns
-                  </p>
+                  </p> */}
                 </div>
                 <Link
                   href="/products?filter=new-arrivals"
@@ -192,7 +236,7 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* 4. Section: "HOT SALES" (سحب بالموبايل + 4 بالكمبيوتر + زر SEE ALL للجميع) */}
+        {/* 4. Section: "HOT SALES" */}
         {hotSales.length > 0 && (
           <section id="hot-sales" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
             <div className="flex items-center justify-between mb-8">
@@ -200,9 +244,9 @@ export default async function HomePage() {
                 <h2 className="font-serif text-2xl md:text-4xl font-light text-[#1A1A1A] tracking-wider uppercase">
                   HOT SALES
                 </h2>
-                <p className="text-xs text-stone-500 font-light mt-0.5">
+                {/* <p className="text-xs text-stone-500 font-light mt-0.5">
                   Client favorites in high demand • Limited quantities remaining
-                </p>
+                </p> */}
               </div>
               <Link
                 href="/products?filter=hot-sales"
@@ -229,7 +273,8 @@ export default async function HomePage() {
         )}
       </main>
 
-      <Footer instagramPosts={instagramPosts} />
+      {/* 5. Footer with dynamic instagram settings */}
+      <Footer instagramData={instagramData} />
 
       <CartDrawer />
       <WishlistDrawer />
@@ -237,10 +282,6 @@ export default async function HomePage() {
     </>
   );
 }
-
-
-
-
 
 // import React from 'react';
 // import Image from 'next/image';

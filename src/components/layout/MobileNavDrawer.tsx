@@ -103,7 +103,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
               { href: '/', label: 'HOME', labelAr: 'الرئيسية' },
               { href: '/#our-scarves', label: 'OUR SCARVES', labelAr: 'مجموعتنا' },
               { href: '/#new-arrivals', label: 'NEW ARRIVALS', labelAr: 'وصل حديثاً' },
-              { href: '/#about-rosalie', label: 'ABOUT ROSALIE', labelAr: 'عن روزالي' },
+              { href: '/#about', label: 'ABOUT', labelAr: 'عنا ' },
               { href: '/#faq', label: 'FREQUENTLY ASKED QUESTIONS', labelAr: 'الأسئلة الشائعة' },
             ].map((link) => (
               <Link
@@ -119,7 +119,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           </nav>
         </div>
 
-        {/* Bottom Drawer Footer */}
+        {/* Bottom Drawer Footer
         <div className="pt-6 border-t border-[#EAE6DF] space-y-4">
           <div className="bg-[#FAF8F8] p-3 rounded-lg border border-[#EAE6DF] text-xs space-y-1.5 text-stone-600">
             <div className="flex items-center justify-between font-semibold text-[#1A1A1A]">
@@ -145,7 +145,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
             <span>Currency: USD ($)</span>
             <span>English / العربية</span>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

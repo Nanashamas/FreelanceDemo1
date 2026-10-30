@@ -6,7 +6,7 @@ export interface AuthUser {
   name?: string;
   phone?: string;
   email?: string;
-  authMethod: 'whatsapp' | 'email';
+  authMethod: 'whatsapp' | 'email' | 'google' | string;
 }
 
 interface AuthState {

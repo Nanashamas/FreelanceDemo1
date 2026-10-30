@@ -49,13 +49,13 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
       Boolean(p.is_new_arrival ?? p.newArrival ?? p.new_arrival)
     );
     pageTitle = 'NEW ARRIVALS';
-    pageSubtitle = 'Newly released seasonal botanical patterns and fresh drops';
+    // pageSubtitle = 'Newly released seasonal botanical patterns and fresh drops';
   } else if (filter === 'hot-sales') {
     displayedProducts = allProducts.filter((p: any) =>
       Boolean(p.is_hot_sale ?? p.hotSale ?? p.hot_sale)
     );
     pageTitle = 'HOT SALES';
-    pageSubtitle = 'Client favorites in high demand • Limited quantities remaining';
+    // pageSubtitle = 'Client favorites in high demand • Limited quantities remaining';
   }
 
   return (

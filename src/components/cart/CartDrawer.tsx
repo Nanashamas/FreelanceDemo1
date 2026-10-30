@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { SHIPPING_ZONES } from '@/data/products';
+import { STORE_FEATURES } from '@/config/features';
 
 export default function CartDrawer() {
   const router = useRouter();
@@ -104,6 +105,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Free Shipping Tier Progress Bar */}
+        {STORE_FEATURES.enableFreeShippingProgressBar && (
         <div className="px-6 py-3.5 bg-[#FAF8F8] border-b border-[#EAE6DF] text-xs">
           <div className="flex items-center justify-between font-medium text-stone-700 mb-1.5">
             <span className="flex items-center gap-1.5">
@@ -125,6 +127,7 @@ export default function CartDrawer() {
             />
           </div>
         </div>
+        )}
 
         {/* Body / Items List */}
         <div className="flex-1 overflow-y-auto px-6 divide-y divide-stone-100">
@@ -287,6 +290,7 @@ export default function CartDrawer() {
         {items.length > 0 && !orderComplete && (
           <div className="px-6 py-5 bg-[#FAF8F8] border-t border-[#EAE6DF] space-y-4">
             {/* Destination Rate Selector */}
+            {STORE_FEATURES.enableShippingDestination && (
             <div className="space-y-1.5">
               <label className="text-[11px] font-bold text-stone-700 tracking-wider uppercase flex items-center justify-between">
                 <span>Shipping Destination</span>
@@ -311,6 +315,7 @@ export default function CartDrawer() {
                 ))}
               </div>
             </div>
+            )}
 
             {/* Price Calculations */}
             <div className="space-y-1.5 text-xs text-stone-600 pt-2 border-t border-stone-200">
@@ -335,6 +340,7 @@ export default function CartDrawer() {
             </div>
 
             {/* 1-Click WhatsApp Quick Order CTA */}
+            {STORE_FEATURES.enableWhatsAppOrderButton && (
             <button
               onClick={handleWhatsAppOrder}
               className="w-full flex items-center justify-center gap-2 py-3 rounded bg-[#25D366] hover:bg-[#20ba5a] text-white font-medium text-xs tracking-wider uppercase shadow-sm transition-all hover:scale-[1.01]"
@@ -342,6 +348,7 @@ export default function CartDrawer() {
               <MessageCircle className="w-4 h-4 fill-current" />
               <span>1-Click Order via WhatsApp</span>
             </button>
+            )}
 
             {/* Standard Checkout Button */}
             <button

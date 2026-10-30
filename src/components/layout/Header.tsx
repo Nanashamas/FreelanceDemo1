@@ -4,13 +4,24 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Search, Heart, ShoppingBag, User, Menu, X, ArrowRight } from 'lucide-react';
+import {
+  Search,
+  Heart,
+  ShoppingBag,
+  User,
+  Menu,
+  X,
+  ArrowRight,
+  LogOut,
+  CheckCircle2,
+  PackageCheck,
+} from 'lucide-react';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useAuthStore } from '@/store/authStore';
 import { PRODUCTS } from '@/data/products';
 import { Product } from '@/types/product';
-import { getProducts } from '@/lib/supabaseClient';
+import { getProducts, supabase } from '@/lib/supabaseClient';
 import MobileNavDrawer from './MobileNavDrawer';
 
 export default function Header() {
@@ -20,12 +31,15 @@ export default function Header() {
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAccountDropdownOpen, setIsAccountDropdownOpen] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
+
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const accountDropdownRef = useRef<HTMLDivElement>(null);
 
   const { openCart, getItemCount: getCartCount } = useCartStore();
   const { openWishlist, getItemCount: getWishlistCount } = useWishlistStore();
-  const { openAuth, user } = useAuthStore();
+  const { openAuth, user, setUser } = useAuthStore();
 
   useEffect(() => {
     setHasMounted(true);
@@ -40,12 +54,14 @@ export default function Header() {
   useEffect(() => {
     if (searchQuery.trim().length > 1) {
       const q = searchQuery.toLowerCase();
-      const filtered = catalog.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.variants.some((v) => v.nameEn.toLowerCase().includes(q) || v.nameAr.includes(q))
-      ).slice(0, 5);
+      const filtered = catalog
+        .filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.variants.some((v) => v.nameEn.toLowerCase().includes(q) || v.nameAr.includes(q))
+        )
+        .slice(0, 5);
       setSearchResults(filtered);
       setIsSearchOpen(true);
     } else {
@@ -54,11 +70,20 @@ export default function Header() {
     }
   }, [searchQuery, catalog]);
 
-  // Close search when clicking outside
+  // Close search and account dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target as Node)) {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
         setIsSearchOpen(false);
+      }
+      if (
+        accountDropdownRef.current &&
+        !accountDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsAccountDropdownOpen(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -73,13 +98,23 @@ export default function Header() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      setUser(null);
+      setIsAccountDropdownOpen(false);
+    }
+  };
+
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#EAE6DF] transition-all">
         {/* Main top row: Logo, Search, User Cluster */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 md:h-24 gap-4">
-
             {/* Left: Mobile Menu Toggle & Brand Logo */}
             <div className="flex items-center gap-3">
               <button
@@ -118,7 +153,7 @@ export default function Header() {
                 />
                 <button
                   type="submit"
-                  className="absolute right-0 top-0 bottom-0 px-4 bg-[#7A4B63] hover:bg-[#5D3346] text-white flex items-center justify-center transition-colors rounded-r-sm"
+                  className="absolute right-0 top-0 bottom-0 px-4 bg-[#7A4B63] hover:bg-[#5D3346] text-white flex items-center justify-center transition-colors rounded-r-sm cursor-pointer"
                   aria-label="Search button"
                 >
                   <Search className="w-4 h-4" />
@@ -146,6 +181,7 @@ export default function Header() {
                               src={product.images.flat}
                               alt={product.name}
                               fill
+                              sizes="48px"
                               className="object-cover group-hover:scale-105 transition-transform"
                             />
                           </div>
@@ -154,7 +190,7 @@ export default function Header() {
                               {product.name}
                             </h4>
                             <p className="text-xs text-stone-500">
-                              {product.dimensions} • {product.composition}
+                              {product.dimensions} - {product.composition}
                             </p>
                           </div>
                           <div className="text-right">
@@ -177,23 +213,69 @@ export default function Header() {
 
             {/* Right: Actions Cluster (Profile, Wishlist, Cart) */}
             <div className="flex items-center gap-3 md:gap-5">
-              {/* Profile icon */}
-              <button
-                onClick={openAuth}
-                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group"
-                aria-label="User Account"
-                title={user ? `Signed in as ${user.name || user.phone || user.email}` : 'Sign in with WhatsApp / Email'}
-              >
-                <User className="w-5 h-5 stroke-[1.8]" />
-                {hasMounted && user && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500" />
+              {/* Profile icon with interactive account dropdown */}
+              <div className="relative" ref={accountDropdownRef}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (user) {
+                      setIsAccountDropdownOpen((prev) => !prev);
+                    } else {
+                      openAuth();
+                    }
+                  }}
+                  className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer focus:outline-none"
+                  aria-label="User Account"
+                  title={user ? `Signed in as ${user.email || user.name || 'User'}` : 'Sign in'}
+                >
+                  <User className="w-5 h-5 stroke-[1.8]" />
+                  {hasMounted && user && (
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+                  )}
+                </button>
+
+                {/* Account details modal/dropdown */}
+                {hasMounted && user && isAccountDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-64 bg-white rounded-md shadow-2xl border border-[#EAE6DF] p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="pb-3 border-b border-stone-100">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 mb-1">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Signed In</span>
+                      </div>
+                      <p className="text-xs font-medium text-stone-900 truncate" title={user.email || ''}>
+                        {user.email || 'Client Account'}
+                      </p>
+                    </div>
+
+                    {/* <div className="py-2 space-y-1">
+                      <Link
+                        href="/#faq"
+                        onClick={() => setIsAccountDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-2.5 py-2 text-xs text-stone-700 hover:text-[#7A4B63] hover:bg-[#FAF8F8] rounded transition-colors"
+                      >
+                        <PackageCheck className="w-4 h-4 text-stone-400" />
+                        <span>Shipping & Delivery Policy</span>
+                      </Link>
+                    </div> */}
+
+                    <div className="pt-2 border-t border-stone-100">
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-2 px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded transition-colors text-left cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  </div>
                 )}
-              </button>
+              </div>
 
               {/* Wishlist icon with badge counter */}
               <button
                 onClick={openWishlist}
-                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group"
+                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer"
                 aria-label="Wishlist"
                 title="View Saved Scarves"
               >
@@ -206,7 +288,7 @@ export default function Header() {
               {/* Cart Bag icon with live counter */}
               <button
                 onClick={openCart}
-                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group"
+                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer"
                 aria-label="Shopping Cart"
                 title="View Bag"
               >
@@ -230,7 +312,7 @@ export default function Header() {
               />
               <button
                 type="submit"
-                className="absolute right-0 top-0 bottom-0 px-3 bg-[#7A4B63] text-white flex items-center justify-center rounded-r-sm"
+                className="absolute right-0 top-0 bottom-0 px-3 bg-[#7A4B63] text-white flex items-center justify-center rounded-r-sm cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
               </button>
@@ -238,7 +320,7 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Navigation Bar: HOME, OUR SCARVES, ABOUT ROSALIE */}
+        {/* Navigation Bar: HOME, OUR SCARVES, ABOUT  */}
         <nav className="border-t border-[#EAE6DF]/60 bg-white/70">
           <div className="max-w-7xl mx-auto px-4">
             <ul className="flex items-center justify-center gap-8 md:gap-14 py-3 text-xs md:text-sm font-medium tracking-[0.15em] text-[#222222]">
@@ -258,13 +340,12 @@ export default function Header() {
                   OUR SCARVES
                 </Link>
               </li>
-              
               <li>
                 <Link
-                  href="/#about-rosalie"
+                  href="/#about"
                   className="relative py-1 hover:text-[#7A4B63] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#7A4B63] after:transition-all after:duration-300"
                 >
-                  ABOUT ROSALIE
+                  ABOUT 
                 </Link>
               </li>
             </ul>

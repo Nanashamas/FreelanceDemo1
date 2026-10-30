@@ -32,12 +32,12 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
         </button>
         {openSection === 'desc' && (
           <div className="pt-3 pb-1 text-stone-600 leading-relaxed font-light space-y-2 animate-in fade-in duration-200">
-            <p>{product.description}</p>
+            {/* <p>{product.description}</p>
             {product.descriptionAr && (
               <p className="text-stone-500 font-sans" dir="rtl">
                 {product.descriptionAr}
               </p>
-            )}
+            )} */}
             <div className="pt-2 text-stone-800 font-medium space-y-1">
               <div>{product.dimensions}</div>
               <div>{product.origin}</div>
@@ -48,7 +48,7 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
       </div>
 
       {/* Composition & Care */}
-      <div className="py-3.5">
+      {/* <div className="py-3.5">
         <button
           onClick={() => toggle('care')}
           className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-[#7A4B63] transition-colors"
@@ -69,10 +69,10 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
             </ul>
           </div>
         )}
-      </div>
+      </div> */}
 
       {/* Origin & Dimensions */}
-      <div className="py-3.5">
+      {/* <div className="py-3.5">
         <button
           onClick={() => toggle('specs')}
           className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-[#7A4B63] transition-colors"
@@ -97,7 +97,7 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
             </p>
           </div>
         )}
-      </div>
+      </div> */}
     </div>
   );
 }

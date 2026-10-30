@@ -13,6 +13,7 @@ import RelatedProducts from '@/components/product/RelatedProducts';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { ShoppingBag, Heart, MessageCircle, Share2, Check, ArrowLeft, ShieldCheck, Sparkles } from 'lucide-react';
+import { STORE_FEATURES } from '@/config/features';
 
 interface PDPClientProps {
   product: Product;
@@ -147,20 +148,20 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
                     ● SOLD OUT
                   </span>
                 )}
-                <span className="text-stone-300">|</span>
-                <span className="text-stone-500 font-light font-mono text-[11px]">
+                {/* <span className="text-stone-300">|</span> */}
+                {/* <span className="text-stone-500 font-light font-mono text-[11px]">
                   {product.dimensions} • {product.origin}
-                </span>
+                </span> */}
               </div>
             </div>
 
             {/* Bilingual Color / Variant Selector */}
             <div className="pt-2">
-              <VariantSelector
+              {/* <VariantSelector
                 variants={product.variants}
                 selectedVariant={selectedVariant}
                 onSelectVariant={setSelectedVariant}
-              />
+              /> */}
             </div>
 
             {/* Stepper Quantity Selector */}
@@ -204,7 +205,7 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-[#7A4B63]' : ''}`} />
-                  <span>{isFavorited ? 'IN WISHLIST' : '♡ ADD TO WISHLIST'}</span>
+                  <span>{isFavorited ? 'IN WISHLIST' : ' ADD TO WISHLIST'}</span>
                 </button>
 
                 <button
@@ -217,16 +218,19 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
               </div>
 
               {/* 1-Click WhatsApp Quick Order Button */}
+              {STORE_FEATURES.enableWhatsAppOrderButton && (
               <button
                 onClick={handleWhatsAppOrder}
                 className="w-full py-3.5 rounded-xs bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-semibold tracking-wider uppercase transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 fill-current" />
-                <span>1-CLICK ORDER VIA WHATSAPP</span>
+                <span> ORDER VIA WHATSAPP</span>
               </button>
+              )}
             </div>
+            
 
-            {/* Quick Delivery Highlights */}
+            {/* Quick Delivery Highlights
             <div className="bg-[#FAF8F8] p-3.5 rounded-xs border border-[#EAE6DF] text-xs text-stone-600 space-y-1">
               <div className="flex items-center justify-between font-semibold text-stone-900">
                 <span>Lebanon Doorstep Delivery: $5</span>
@@ -235,7 +239,7 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
               <p className="text-[11px] text-stone-500 font-light">
                 USA ($30) & Iraq ($15) express tracked shipping available.
               </p>
-            </div>
+            </div> */}
 
             {/* Specifications Accordion (Dimensions, Composition & Care, Origin) */}
             <div className="pt-2">

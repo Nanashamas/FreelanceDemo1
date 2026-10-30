@@ -3,7 +3,7 @@
 import React from 'react';
 import { SHIPPING_ZONES } from '@/data/products';
 import { Sparkles, Truck, Globe, ShieldCheck } from 'lucide-react';
-
+import { STORE_FEATURES } from '@/config/features';
 export default function DeliveryTicker() {
   const tickerItems = [
     { text: 'Lebanon Delivery — $5 (24–48h)', icon: Truck, code: 'LB' },
@@ -16,7 +16,9 @@ export default function DeliveryTicker() {
   return (
     <div className="w-full bg-[#7A4B63] text-white text-xs font-medium tracking-wide overflow-hidden border-b border-[#6E3D52] select-none">
       <div className="max-w-7xl mx-auto py-2.5 px-4">
+        
         {/* Desktop Ticker view */}
+        {STORE_FEATURES.enableShippingDestination && (
         <div className="hidden md:flex items-center justify-between text-xs font-light">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5 opacity-90">
@@ -52,6 +54,7 @@ export default function DeliveryTicker() {
             </span>
           </div>
         </div>
+        )}
 
         {/* Mobile Smooth Auto-scrolling Marquee */}
         <div className="md:hidden flex overflow-x-hidden relative">

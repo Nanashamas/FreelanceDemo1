@@ -3,4 +3,8 @@ export const STORE_FEATURES = {
   enableWishlist: true,
   enableDiscountCodes: true,
   enableMapLocation: true,
+  enableShippingDestination: false,
+  enableFreeShippingProgressBar: false,
+  enableWhatsAppOrderButton: false,
+  enableWhatsAppButton: true,
 };
