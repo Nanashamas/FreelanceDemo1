@@ -42,12 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!product) {
     return {
-      title: 'Product Not Found | Rosalie Foulard',
+      title: 'Product Not Found | Alsirat Foulard',
     };
   }
 
   return {
-    title: `${product.name} — Pure Silk Scarf | Rosalie Foulard`,
+    title: `${product.name} — Pure Silk Scarf | Alsirat Foulard`,
     description: `${product.name} - ${product.dimensions}, ${product.composition}, ${product.origin}. ${product.description}`,
     openGraph: {
       title: `${product.name} — 100% Pure Silk Foulard`,

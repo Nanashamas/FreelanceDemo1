@@ -13,7 +13,7 @@ export default function TrustBar() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
         {/* Delivery Process Card (matching screenshot 103654) */}
         <div className="bg-[#FAF8F8] border border-[#EAE6DF] p-6 rounded-xs flex items-start gap-4">
-          <div className="p-3 bg-white rounded-xs border border-stone-200 text-[#7A4B63] shrink-0">
+          <div className="p-3 bg-white rounded-xs border border-stone-200 text-primary shrink-0">
             <Truck className="w-6 h-6 stroke-[1.5]" />
           </div>
           <div>
@@ -28,7 +28,7 @@ export default function TrustBar() {
 
         {/* Returns / Exchanges Card (matching screenshot 103654 with luxury assurance) */}
         <div className="bg-[#FAF8F8] border border-[#EAE6DF] p-6 rounded-xs flex items-start gap-4">
-          <div className="p-3 bg-white rounded-xs border border-stone-200 text-[#7A4B63] shrink-0">
+          <div className="p-3 bg-white rounded-xs border border-stone-200 text-primary shrink-0">
             <RotateCcw className="w-6 h-6 stroke-[1.5]" />
           </div>
           <div>

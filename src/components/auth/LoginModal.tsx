@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
@@ -198,7 +198,7 @@ export default function LoginModal({
                   value={emailValue}
                   onChange={(e) => setEmailValue(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs pl-10 pr-3.5 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
+                  className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs pl-10 pr-3.5 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none"
                 />
                 <Mail className="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" />
               </div>
@@ -207,7 +207,7 @@ export default function LoginModal({
             <button
               type="submit"
               disabled={loading || !emailValue.trim()}
-              className="w-full py-3.5 bg-[#7A4B63] hover:bg-[#5D3346] active:bg-[#462534] text-white text-xs font-bold tracking-[0.2em] uppercase rounded-xs transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-primary hover:bg-[#88795c] active:bg-[#88795c] text-[#fefefb] text-xs font-bold tracking-[0.2em] uppercase rounded-xs transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
                 <span>SENDING LINK...</span>
@@ -223,13 +223,13 @@ export default function LoginModal({
       ) : (
         /* تأكيد إرسال رابط الإيميل */
         <div className="space-y-5 text-center py-2 animate-in fade-in duration-200">
-          <div className="mx-auto w-14 h-14 rounded-full bg-[#FAF8F8] border border-[#EAE6DF] flex items-center justify-center text-[#7A4B63]">
-            <CheckCircle className="w-8 h-8 text-[#7A4B63]" />
+          <div className="mx-auto w-14 h-14 rounded-full bg-[#FAF8F8] border border-[#EAE6DF] flex items-center justify-center text-primary">
+            <CheckCircle className="w-8 h-8 text-primary" />
           </div>
 
           <div>
             <h3 className="text-base font-semibold text-[#1A1A1A]">We sent a sign-in link!</h3>
-            <p className="text-xs font-bold text-[#7A4B63] font-mono mt-1 break-all bg-stone-50 py-1 px-2 rounded border border-stone-200 inline-block">
+            <p className="text-xs font-bold text-primary font-mono mt-1 break-all bg-stone-50 py-1 px-2 rounded border border-stone-200 inline-block">
               {emailValue}
             </p>
           </div>
@@ -251,7 +251,7 @@ export default function LoginModal({
               type="button"
               onClick={() => handleSendLink()}
               disabled={loading}
-              className="text-[#7A4B63] font-semibold hover:underline disabled:opacity-50 cursor-pointer"
+              className="text-primary font-semibold hover:underline disabled:opacity-50 cursor-pointer"
             >
               {loading ? 'Resending...' : 'Resend Link'}
             </button>

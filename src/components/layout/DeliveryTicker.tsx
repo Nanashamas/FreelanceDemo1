@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { SHIPPING_ZONES } from '@/data/products';
@@ -14,7 +14,7 @@ export default function DeliveryTicker() {
   ];
 
   return (
-    <div className="w-full bg-[#7A4B63] text-white text-xs font-medium tracking-wide overflow-hidden border-b border-[#6E3D52] select-none">
+    <div className="w-full bg-primary text-[#fefefb] text-xs font-medium tracking-wide overflow-hidden border-b border-[#6E3D52] select-none">
       <div className="max-w-7xl mx-auto py-2.5 px-4">
         
         {/* Desktop Ticker view */}

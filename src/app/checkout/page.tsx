@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -198,11 +198,11 @@ export default function CheckoutPage() {
         id: item.selectedVariant.id,
         nameEn: item.selectedVariant.nameEn,
         nameAr: item.selectedVariant.nameAr,
-        colorCode: item.selectedVariant.colorCode || '#7A4B63',
+        colorCode: item.selectedVariant.colorCode || '#a29376',
         stock: item.selectedVariant.stock,
       },
       product: {
-        id: String(item.product.id), // Genuine Supabase UUID
+        id: String(item.product.id),
         slug: item.product.slug,
         name: item.product.name,
         price: Number(item.product.price),
@@ -216,7 +216,8 @@ export default function CheckoutPage() {
       },
     }));
 
-    const orderPayload = {
+    // 1. الكائن المخصص لـ Supabase فقط (يطابق أعمدة الجدول بدقة بدون order_number)
+    const supabasePayload = {
       first_name: firstName.trim(),
       last_name: lastName.trim(),
       customer_name: `${firstName.trim()} ${lastName.trim()}`,
@@ -241,7 +242,11 @@ export default function CheckoutPage() {
 
     try {
       if (isSupabaseConfigured) {
-        const { data, error } = await supabase.from('orders').insert([orderPayload]).select();
+        // إرسال الحقول المتطابقة فقط مع قاعدة البيانات
+        const { data, error } = await supabase
+          .from('orders')
+          .insert([supabasePayload])
+          .select();
 
         if (error) {
           console.error('Supabase error message:', error.message);
@@ -252,9 +257,13 @@ export default function CheckoutPage() {
         }
       }
 
-      // Save order details to sessionStorage for the success receipt page
+      // 2. تخزين البيانات كاملة مع order_number في sessionStorage لقراءتها في صفحة النجاح
       if (typeof window !== 'undefined') {
-        sessionStorage.setItem('last_order', JSON.stringify(orderPayload));
+        const orderDataForStorage = {
+          ...supabasePayload,
+          order_number: generatedOrderNum,
+        };
+        sessionStorage.setItem('last_order', JSON.stringify(orderDataForStorage));
       }
 
       clearCart();
@@ -262,7 +271,11 @@ export default function CheckoutPage() {
     } catch (err: any) {
       console.error('Order creation error:', err);
       if (typeof window !== 'undefined') {
-        sessionStorage.setItem('last_order', JSON.stringify(orderPayload));
+        const orderDataForStorage = {
+          ...supabasePayload,
+          order_number: generatedOrderNum,
+        };
+        sessionStorage.setItem('last_order', JSON.stringify(orderDataForStorage));
       }
       clearCart();
       router.push(`/checkout/success?orderNumber=${generatedOrderNum}`);
@@ -313,7 +326,7 @@ export default function CheckoutPage() {
                         required
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
-                        className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                        className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                       />
                     </div>
 
@@ -326,7 +339,7 @@ export default function CheckoutPage() {
                         required
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
-                        className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                        className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -342,7 +355,7 @@ export default function CheckoutPage() {
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Street name, building, floor"
-                      className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                     />
                   </div>
 
@@ -355,7 +368,7 @@ export default function CheckoutPage() {
                       type="text"
                       value={apartment}
                       onChange={(e) => setApartment(e.target.value)}
-                      className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                     />
                   </div>
 
@@ -371,7 +384,7 @@ export default function CheckoutPage() {
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
                         placeholder="Beirut, Tripoli, Saida, Jounieh..."
-                        className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                        className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                       />
                     </div>
 
@@ -425,7 +438,7 @@ export default function CheckoutPage() {
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="Phone number"
-                        className="flex-1 bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
+                        className="flex-1 bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -454,7 +467,7 @@ export default function CheckoutPage() {
                       value={orderNote}
                       onChange={(e) => setOrderNote(e.target.value)}
                       placeholder="Anything we should know about your order"
-                      className="w-full bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs p-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none"
+                      className="w-full bg-white border border-[#E5E7EB] focus:border-primary rounded-xs p-3 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none"
                     />
                   </div>
 
@@ -463,7 +476,7 @@ export default function CheckoutPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xs bg-[#7A4B63] hover:bg-[#5D3346] active:bg-[#462534] text-white text-xs md:text-sm font-bold tracking-[0.15em] uppercase transition-colors shadow-md disabled:opacity-50 cursor-pointer"
+                      className="w-full py-4 rounded-xs bg-primary hover:bg-[#88795c] active:bg-[#88795c] text-[#fefefb] text-xs md:text-sm font-bold tracking-[0.15em] uppercase transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                     >
                       {isSubmitting ? 'PLACING ORDER...' : 'PLACE ORDER (CASH ON DELIVERY)'}
                     </button>
@@ -484,7 +497,7 @@ export default function CheckoutPage() {
                   {items.length === 0 ? (
                     <div className="py-8 text-center text-xs text-stone-400">
                       No items currently in your bag.{' '}
-                      <Link href="/#our-scarves" className="text-[#7A4B63] underline">
+                      <Link href="/#our-scarves" className="text-primary underline">
                         Browse scarves
                       </Link>
                     </div>
@@ -515,7 +528,7 @@ export default function CheckoutPage() {
                               {item.product.name}
                             </h4>
                             <p className="text-[11px] text-stone-500 truncate">
-                              {item.selectedVariant.nameEn} Rosalie Foulard
+                              {item.selectedVariant.nameEn} Alsirat Foulard
                             </p>
                             <p className="text-[11px] text-stone-400 font-mono">
                               {item.quantity} × ${item.product.price.toFixed(2)}
@@ -545,13 +558,13 @@ export default function CheckoutPage() {
                       value={discountCode}
                       onChange={(e) => setDiscountCode(e.target.value)}
                       placeholder="Discount code"
-                      className="flex-1 bg-white border border-[#E5E7EB] focus:border-[#7A4B63] rounded-xs px-3.5 py-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none uppercase"
+                      className="flex-1 bg-white border border-[#E5E7EB] focus:border-primary rounded-xs px-3.5 py-2.5 text-xs text-stone-900 placeholder:text-stone-400 focus:outline-none uppercase"
                     />
                     <button
                       type="button"
                       onClick={handleApplyDiscount}
                       disabled={validatingCode || !discountCode.trim()}
-                      className="px-5 py-2.5 rounded-xs border border-[#E5E7EB] hover:border-[#7A4B63] bg-white text-stone-800 text-xs font-bold tracking-wider uppercase transition-colors disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xs border border-[#E5E7EB] hover:border-primary bg-white text-stone-800 text-xs font-bold tracking-wider uppercase transition-colors disabled:opacity-50"
                     >
                       {validatingCode ? '...' : 'APPLY'}
                     </button>
@@ -617,7 +630,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-center gap-2 text-[11px] text-stone-400">
-                  <ShieldCheck className="w-4 h-4 text-[#7A4B63]" />
+                  <ShieldCheck className="w-4 h-4 text-primary" />
                   <span>Payment collected in Cash (USD or LBP at market rate) upon delivery</span>
                 </div>
               </div>

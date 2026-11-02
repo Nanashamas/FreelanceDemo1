@@ -70,7 +70,7 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
 
   // 1-Click WhatsApp Quick Order Button
   const handleWhatsAppOrder = () => {
-    const text = `Hello Rosalie Foulard! I would like to order:%0A%0A*Product:* ${product.name}%0A*Color:* ${selectedVariant.nameEn} (${selectedVariant.nameAr})%0A*Quantity:* ${quantity}%0A*Unit Price:* $${product.price.toFixed(
+    const text = `Hello! I would like to order:%0A%0A*Product:* ${product.name}%0A*Color:* ${selectedVariant.nameEn} (${selectedVariant.nameAr})%0A*Quantity:* ${quantity}%0A*Unit Price:* $${product.price.toFixed(
       2
     )}%0A*Total:* $${(product.price * quantity).toFixed(
       2
@@ -92,12 +92,12 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <nav className="flex items-center gap-2 text-xs text-stone-500 font-light">
-          <Link href="/" className="hover:text-[#7A4B63] transition-colors flex items-center gap-1">
+          <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
           <span>/</span>
-          <Link href="/#our-scarves" className="hover:text-[#7A4B63] transition-colors">
+          <Link href="/#our-scarves" className="hover:text-primary transition-colors">
             Our Scarves
           </Link>
           <span>/</span>
@@ -179,7 +179,7 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
               <button
                 onClick={handleAddToCart}
                 disabled={isOutOfStock}
-                className="w-full py-4 rounded-xs bg-[#7A4B63] hover:bg-[#5D3346] active:bg-[#462534] text-white text-xs md:text-sm font-semibold tracking-[0.2em] uppercase transition-all shadow-md hover:shadow-lg disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
+                className="w-full py-4 rounded-xs bg-primary hover:bg-[#88795c] active:bg-[#88795c] text-[#fefefb] text-xs md:text-sm font-semibold tracking-[0.2em] uppercase transition-all shadow-md hover:shadow-lg disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
               >
                 {addedAnimation ? (
                   <>
@@ -200,11 +200,11 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
                   onClick={() => toggleWishlist(product)}
                   className={`py-3 rounded-xs border text-xs font-semibold tracking-wider flex items-center justify-center gap-2 transition-all ${
                     isFavorited
-                      ? 'border-[#7A4B63] bg-[#FAF5F7] text-[#7A4B63]'
-                      : 'border-[#EAE6DF] hover:border-[#7A4B63] text-stone-800'
+                      ? 'border-primary bg-[#FAF5F7] text-primary'
+                      : 'border-[#EAE6DF] hover:border-primary text-stone-800'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-[#7A4B63]' : ''}`} />
+                  <Heart className={`w-4 h-4 ${isFavorited ? 'fill-current text-primary' : ''}`} />
                   <span>{isFavorited ? 'IN WISHLIST' : ' ADD TO WISHLIST'}</span>
                 </button>
 
@@ -234,7 +234,7 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
             <div className="bg-[#FAF8F8] p-3.5 rounded-xs border border-[#EAE6DF] text-xs text-stone-600 space-y-1">
               <div className="flex items-center justify-between font-semibold text-stone-900">
                 <span>Lebanon Doorstep Delivery: $5</span>
-                <span className="text-[11px] text-[#7A4B63] font-mono">24–48h Dispatch</span>
+                <span className="text-[11px] text-primary font-mono">24–48h Dispatch</span>
               </div>
               <p className="text-[11px] text-stone-500 font-light">
                 USA ($30) & Iraq ($15) express tracked shipping available.

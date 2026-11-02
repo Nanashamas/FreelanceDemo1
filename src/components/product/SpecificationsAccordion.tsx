@@ -21,12 +21,12 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
       <div className="py-3.5">
         <button
           onClick={() => toggle('desc')}
-          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-[#7A4B63] transition-colors"
+          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-primary transition-colors"
         >
           <span>DESCRIPTION</span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
-              openSection === 'desc' ? 'rotate-180 text-[#7A4B63]' : 'text-stone-400'
+              openSection === 'desc' ? 'rotate-180 text-primary' : 'text-stone-400'
             }`}
           />
         </button>
@@ -51,12 +51,12 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
       {/* <div className="py-3.5">
         <button
           onClick={() => toggle('care')}
-          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-[#7A4B63] transition-colors"
+          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-primary transition-colors"
         >
           <span>COMPOSITION & CARE</span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
-              openSection === 'care' ? 'rotate-180 text-[#7A4B63]' : 'text-stone-400'
+              openSection === 'care' ? 'rotate-180 text-primary' : 'text-stone-400'
             }`}
           />
         </button>
@@ -75,12 +75,12 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
       {/* <div className="py-3.5">
         <button
           onClick={() => toggle('specs')}
-          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-[#7A4B63] transition-colors"
+          className="w-full flex items-center justify-between font-bold text-stone-900 uppercase tracking-widest hover:text-primary transition-colors"
         >
           <span>SPECIFICATIONS & FIT</span>
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
-              openSection === 'specs' ? 'rotate-180 text-[#7A4B63]' : 'text-stone-400'
+              openSection === 'specs' ? 'rotate-180 text-primary' : 'text-stone-400'
             }`}
           />
         </button>

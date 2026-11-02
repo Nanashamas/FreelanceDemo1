@@ -36,14 +36,14 @@ export default function RelatedProducts({
         <div className="hidden sm:flex items-center gap-2">
           <button
             onClick={() => scroll('left')}
-            className="w-9 h-9 rounded-full border border-[#EAE6DF] hover:border-[#7A4B63] hover:text-[#7A4B63] flex items-center justify-center transition-colors bg-white shadow-xs"
+            className="w-9 h-9 rounded-full border border-[#EAE6DF] hover:border-primary hover:text-primary flex items-center justify-center transition-colors bg-white shadow-xs"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={() => scroll('right')}
-            className="w-9 h-9 rounded-full border border-[#EAE6DF] hover:border-[#7A4B63] hover:text-[#7A4B63] flex items-center justify-center transition-colors bg-white shadow-xs"
+            className="w-9 h-9 rounded-full border border-[#EAE6DF] hover:border-primary hover:text-primary flex items-center justify-center transition-colors bg-white shadow-xs"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-4 h-4" />

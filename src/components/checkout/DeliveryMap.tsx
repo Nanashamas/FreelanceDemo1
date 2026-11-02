@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import L from 'leaflet';
@@ -11,7 +11,7 @@ const createPlumIcon = () => {
     className: 'custom-pin-marker',
     html: `
       <div style="
-        background: #7A4B63;
+        background: #a29376;
         width: 32px;
         height: 32px;
         border-radius: 50% 50% 50% 0;
@@ -187,7 +187,7 @@ export default function DeliveryMap({
               type="button"
               onClick={handleSetCurrentLocation}
               disabled={locating}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-bold tracking-wider uppercase transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-bold tracking-wider uppercase transition-colors shadow-xs"
             >
               {locatedSuccess ? (
                 <>
@@ -213,7 +213,7 @@ export default function DeliveryMap({
       </div>
 
       {/* Manual Fallback Input */}
-      <div className="flex rounded-xs border border-[#E5E7EB] overflow-hidden focus-within:border-[#7A4B63] transition-colors">
+      <div className="flex rounded-xs border border-[#E5E7EB] overflow-hidden focus-within:border-primary transition-colors">
         <input
           type="text"
           value={googleMapsLink}
@@ -224,7 +224,7 @@ export default function DeliveryMap({
         <button
           type="button"
           onClick={handleLocateFromLink}
-          className="px-5 py-2.5 bg-[#9E7B8C] hover:bg-[#8E6B7C] active:bg-[#7A4B63] text-white text-xs font-bold tracking-wider uppercase transition-colors"
+          className="px-5 py-2.5 bg-[#9E7B8C] hover:bg-[#8E6B7C] active:bg-primary text-[#fefefb] text-xs font-bold tracking-wider uppercase transition-colors"
         >
           LOCATE
         </button>

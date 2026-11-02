@@ -1,4 +1,4 @@
-import { Product, ShippingZone } from '@/types/product';
+﻿import { Product, ShippingZone } from '@/types/product';
 
 export const SHIPPING_ZONES: ShippingZone[] = [
   {
@@ -351,8 +351,8 @@ export const PRODUCTS: Product[] = [
 
 export const FAQS = [
   // {
-  //   question: 'Is Rosalie really 100% pure silk?',
-  //   answer: 'Yes, absolutely. Every Rosalie foulard is crafted from 100% genuine Mulberry silk twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
+  //   question: 'Is Alsirat really 100% pure silk?',
+  //   answer: 'Yes, absolutely. Every Alsirat foulard is crafted from 100% genuine Mulberry silk twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
   // },
   {
     question: 'Where are the scarves made?',
@@ -371,7 +371,7 @@ export const FAQS = [
     answer: 'We photograph all scarves under calibrated neutral studio lighting to accurately reflect the true tones and radiant silk sheen. Note that minor differences may occur depending on your screen settings.',
   },
   // {
-  //   question: 'How do I wash my Rosalie scarf?',
+  //   question: 'How do I wash my Alsirat scarf?',
   //   answer: 'We recommend dry cleaning or gentle hand-washing in cool water using gentle silk detergent. Never wring or bleach. Lay flat to dry away from direct sunlight, and iron gently on the reverse while slightly damp.',
   // },
   // {
@@ -403,7 +403,7 @@ export const FAQS = [
   //   answer: 'Some signature patterns are restocked seasonally, while limited artistic editions are permanently archived. You can click "Add to Wishlist" or message our WhatsApp team to be notified of re-releases.',
   // },
   // {
-  //   question: 'Can I shop through the Rosalie App?',
-  //   answer: 'Yes! Download the Rosalie Foulard App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
+  //   question: 'Can I shop through the Alsirat App?',
+  //   answer: 'Yes! Download the Alsirat Foulard App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
   // },
 ];

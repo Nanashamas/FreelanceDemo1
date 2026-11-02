@@ -36,7 +36,7 @@ export default function CartItemRow({ item }: CartItemRowProps) {
         <Link
           href={`/products/${item.product.slug}`}
           onClick={closeCart}
-          className="font-medium text-sm text-[#1A1A1A] hover:text-[#7A4B63] transition-colors truncate block"
+          className="font-medium text-sm text-[#1A1A1A] hover:text-primary transition-colors truncate block"
         >
           {item.product.name}
         </Link>

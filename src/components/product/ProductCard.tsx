@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -63,7 +63,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         id: 'default',
         nameEn: 'Standard',
         nameAr: 'قياسي',
-        colorCode: '#7A4B63',
+        colorCode: '#a29376',
         stock: totalStock,
       };
 
@@ -88,8 +88,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       {/* Aspect Ratio Image Container */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative w-full aspect-square bg-[#FAF8F8] overflow-hidden rounded-sm cursor-pointer block select-none border border-stone-100/60"
-      >
+        className="relative w-full aspect-[3/4] bg-white overflow-hidden cursor-pointer block select-none"      >
         {/* Default Flat-lay Image */}
         <div
           className={`absolute inset-0 transition-opacity duration-300 ease-in-out ${
@@ -102,7 +101,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={priority}
-            className={`object-contain p-2 group-hover:scale-105 transition-transform duration-500 ease-out ${
+            className={`object-cover group-hover:scale-105 transition-transform duration-500 ease-out ${
               isOutOfStock ? 'grayscale opacity-60' : ''
             }`}
           />
@@ -128,7 +127,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         {/* Stock / Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
           {isOutOfStock ? (
-            <span className="px-2 py-0.5 text-[10px] font-semibold bg-stone-800 text-white rounded-full tracking-wider uppercase shadow-xs">
+            <span className="px-2 py-0.5 text-[10px] font-semibold bg-stone-800 text-[#fefefb] rounded-full tracking-wider uppercase shadow-xs">
               Sold Out
             </span>
           ) : totalStock <= 3 ? (
@@ -138,12 +137,12 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           ) : null}
 
           {product.newArrival && !isOutOfStock && (
-            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#7A4B63] text-white rounded-full tracking-wider uppercase shadow-xs">
+            <span className="px-2 py-0.5 text-[10px] font-semibold bg-primary text-[#fefefb] rounded-full tracking-wider uppercase shadow-xs">
               New
             </span>
           )}
           {product.hotSale && !isOutOfStock && (
-            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#1A1A1A] text-white rounded-full tracking-wider uppercase shadow-xs">
+            <span className="px-2 py-0.5 text-[10px] font-semibold bg-[#1A1A1A] text-[#fefefb] rounded-full tracking-wider uppercase shadow-xs">
               Hot Sale
             </span>
           )}
@@ -151,7 +150,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
         {/* Dynamic Toast Feedback inside card */}
         {toastMessage && (
-          <div className="absolute inset-x-3 bottom-14 z-20 bg-[#7A4B63] text-white py-1.5 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 shadow-lg animate-in fade-in zoom-in-95">
+          <div className="absolute inset-x-3 bottom-14 z-20 bg-primary text-[#fefefb] py-1.5 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 shadow-lg animate-in fade-in zoom-in-95">
             {toastMessage === 'Added to Bag' ? (
               <Check className="w-3.5 h-3.5" />
             ) : (
@@ -174,7 +173,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all backdrop-blur-xs ${
               isOutOfStock || isMaxInCart
                 ? 'bg-stone-300 text-stone-500 cursor-not-allowed'
-                : 'bg-[#7A4B63]/90 hover:bg-[#5D3346] text-white hover:scale-110 active:scale-95'
+                : 'bg-primary/90 hover:bg-[#88795c] text-[#fefefb] hover:scale-110 active:scale-95'
             }`}
             aria-label={isOutOfStock ? 'Sold out' : isMaxInCart ? 'Max quantity reached' : 'Quick add to bag'}
             title={isOutOfStock ? 'Sold out' : isMaxInCart ? 'Max in bag' : 'Quick add to bag'}
@@ -187,8 +186,8 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             onClick={handleToggleWishlist}
             className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all backdrop-blur-xs ${
               isFavorited
-                ? 'bg-[#7A4B63] text-white'
-                : 'bg-[#7A4B63]/90 hover:bg-[#5D3346] text-white'
+                ? 'bg-primary text-[#fefefb]'
+                : 'bg-primary/90 hover:bg-[#88795c] text-[#fefefb]'
             }`}
             aria-label="Save to wishlist"
             title={isFavorited ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -200,7 +199,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
 
       {/* Meta Details */}
       <div className="pt-3.5 pb-2 flex flex-col items-center">
-        <Link href={`/products/${product.slug}`} className="group-hover:text-[#7A4B63] transition-colors">
+        <Link href={`/products/${product.slug}`} className="group-hover:text-primary transition-colors">
           <h3 className="font-sans font-bold text-sm md:text-base text-[#1A1A1A] tracking-tight">
             {product.name}
           </h3>

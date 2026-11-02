@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+﻿import { createClient } from '@supabase/supabase-js';
 import { Product } from '@/types/product';
 import { PRODUCTS } from '@/data/products';
 
@@ -76,7 +76,7 @@ export function mapSupabaseRowToProduct(row: any): Product {
         : currentInventory > 0;
 
   // Resolve product title
-  const productName = row.title || row.name || 'Rosalie Silk Scarf';
+  const productName = row.title || row.name || 'Alsirat Silk Scarf';
   const productNameAr = row.title_ar || row.name_ar || undefined;
 
   // Parse variants safely
@@ -97,7 +97,7 @@ export function mapSupabaseRowToProduct(row: any): Product {
         id: `${row.slug}-std`,
         nameEn: 'Standard Edition',
         nameAr: productNameAr || 'النسخة القياسية',
-        colorCode: '#7A4B63',
+        colorCode: '#a29376',
         stock: currentInventory,
         image: flatImg,
       },

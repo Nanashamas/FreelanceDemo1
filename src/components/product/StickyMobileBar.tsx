@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Image from 'next/image';
@@ -44,7 +44,7 @@ export default function StickyMobileBar({
 
         <button
           onClick={onAddToCart}
-          className="shrink-0 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-sm bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-semibold tracking-wider uppercase transition-colors shadow-sm"
+          className="shrink-0 flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-sm bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-semibold tracking-wider uppercase transition-colors shadow-sm"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
           <span>Add to Bag</span>

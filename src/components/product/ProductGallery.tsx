@@ -68,7 +68,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
             isZooming ? 'opacity-0' : 'opacity-80 group-hover:opacity-100'
           }`}
         >
-          <ZoomIn className="w-3.5 h-3.5 text-[#7A4B63]" />
+          <ZoomIn className="w-3.5 h-3.5 text-primary" />
           <span>Hover to inspect silk weave</span>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
           onClick={() => setSelectedImage('flat')}
           className={`relative w-20 h-20 bg-[#FAF8F8] border rounded-sm overflow-hidden transition-all ${
             selectedImage === 'flat'
-              ? 'border-[#7A4B63] ring-1 ring-[#7A4B63]'
+              ? 'border-primary ring-1 ring-primary'
               : 'border-[#EAE6DF] hover:border-stone-400'
           }`}
           aria-label="View flat-lay"
@@ -100,7 +100,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
             onClick={() => setSelectedImage('model')}
             className={`relative w-20 h-20 bg-[#FAF8F8] border rounded-sm overflow-hidden transition-all ${
               selectedImage === 'model'
-                ? 'border-[#7A4B63] ring-1 ring-[#7A4B63]'
+                ? 'border-primary ring-1 ring-primary'
                 : 'border-[#EAE6DF] hover:border-stone-400'
             }`}
             aria-label="View model drape"

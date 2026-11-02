@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState } from 'react';
 import Image from 'next/image';
@@ -57,7 +57,7 @@ export default function CartDrawer() {
       )
       .join('%0A');
 
-    const msg = `*ROSALIE FOULARD - NEW ORDER INQUIRY*%0A------------------------------%0A${itemsText}%0A------------------------------%0A*Subtotal:* $${subtotal.toFixed(
+    const msg = `*ALSIRAT FOULARD - NEW ORDER INQUIRY*%0A------------------------------%0A${itemsText}%0A------------------------------%0A*Subtotal:* $${subtotal.toFixed(
       2
     )}%0A*Destination:* ${selectedShippingZone.name} ($${shippingCost.toFixed(
       2
@@ -86,7 +86,7 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#EAE6DF] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-[#7A4B63]" />
+            <ShoppingBag className="w-5 h-5 text-primary" />
             <h2 className="font-serif text-xl text-[#1A1A1A] font-medium tracking-wide">
               Your Shopping Bag
             </h2>
@@ -111,7 +111,7 @@ export default function CartDrawer() {
             <span className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               {amountToFreeShipping > 0 ? (
-                <>Add <strong className="text-[#7A4B63]">${amountToFreeShipping.toFixed(2)}</strong> more for FREE delivery</>
+                <>Add <strong className="text-primary">${amountToFreeShipping.toFixed(2)}</strong> more for FREE delivery</>
               ) : (
                 <span className="text-emerald-700 font-semibold">
                   Congratulations! You unlocked FREE Delivery!
@@ -122,7 +122,7 @@ export default function CartDrawer() {
           </div>
           <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#7A4B63] transition-all duration-500 ease-out"
+              className="h-full bg-primary transition-all duration-500 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -147,14 +147,14 @@ export default function CartDrawer() {
                   setOrderComplete(false);
                   closeCart();
                 }}
-                className="px-6 py-2.5 rounded bg-[#7A4B63] text-white text-xs font-semibold tracking-wider uppercase mt-4"
+                className="px-6 py-2.5 rounded bg-primary text-[#fefefb] text-xs font-semibold tracking-wider uppercase mt-4"
               >
                 Continue Shopping
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#FAF5F7] text-[#7A4B63] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-[#FAF5F7] text-primary flex items-center justify-center">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h3 className="font-serif text-xl text-stone-900 font-light">
@@ -165,7 +165,7 @@ export default function CartDrawer() {
               </p>
               <button
                 onClick={closeCart}
-                className="px-6 py-2.5 rounded bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-semibold tracking-wider uppercase transition-colors"
+                className="px-6 py-2.5 rounded bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-semibold tracking-wider uppercase transition-colors"
               >
                 Browse Our Scarves
               </button>
@@ -294,7 +294,7 @@ export default function CartDrawer() {
             <div className="space-y-1.5">
               <label className="text-[11px] font-bold text-stone-700 tracking-wider uppercase flex items-center justify-between">
                 <span>Shipping Destination</span>
-                <span className="text-[#7A4B63] font-normal lowercase">
+                <span className="text-primary font-normal lowercase">
                   est. {selectedShippingZone.estimatedDays}
                 </span>
               </label>
@@ -305,7 +305,7 @@ export default function CartDrawer() {
                     onClick={() => setShippingZone(zone)}
                     className={`py-1.5 px-2 rounded text-[11px] font-medium border text-center transition-colors ${
                       selectedShippingZone.id === zone.id
-                        ? 'bg-[#7A4B63] text-white border-[#7A4B63]'
+                        ? 'bg-primary text-[#fefefb] border-primary'
                         : 'bg-white text-stone-700 border-[#EAE6DF] hover:border-stone-400'
                     }`}
                   >
@@ -354,7 +354,7 @@ export default function CartDrawer() {
             <button
               onClick={handleStandardCheckout}
               disabled={isCheckingOut}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded bg-[#7A4B63] hover:bg-[#5D3346] text-white font-semibold text-xs tracking-widest uppercase transition-colors shadow-sm disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded bg-primary hover:bg-[#88795c] text-[#fefefb] font-semibold text-xs tracking-widest uppercase transition-colors shadow-sm disabled:opacity-50"
             >
               {isCheckingOut ? (
                 <span>Processing Order...</span>
@@ -367,7 +367,7 @@ export default function CartDrawer() {
             </button>
 
             <div className="flex items-center justify-center gap-2 text-[10px] text-stone-500 font-light text-center">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#7A4B63]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-primary" />
               <span>Guaranteed Authentic Bursa Silk • Secure Inspection</span>
             </div>
           </div>

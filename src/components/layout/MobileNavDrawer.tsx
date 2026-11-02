@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -34,9 +34,9 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           <div className="flex items-center justify-between pb-6 border-b border-[#EAE6DF]">
             <div>
               <div className="font-serif text-2xl font-light tracking-[0.15em] text-[#1A1A1A]">
-                ROSALIE
+                ALSIRAT
               </div>
-              <p className="text-[10px] text-[#7A4B63] tracking-widest uppercase mt-0.5">
+              <p className="text-[10px] text-primary tracking-widest uppercase mt-0.5">
                 Stories Woven in Silk
               </p>
             </div>
@@ -51,30 +51,30 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
 
           {/* Quick Action Pills */}
           <div className="grid grid-cols-3 gap-2 my-5 text-center text-xs">
-            <button
+            {/* <button
               onClick={() => {
                 onClose();
                 openAuth();
               }}
-              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-[#7A4B63] transition-colors bg-[#FAF8F8]"
+              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-primary transition-colors bg-[#FAF8F8]"
             >
-              <UserCheck className="w-4 h-4 text-[#7A4B63] mb-1" />
+              <UserCheck className="w-4 h-4 text-primary mb-1" />
               <span className="text-[11px] font-medium text-[#1A1A1A]">
                 {user ? 'Account' : 'Login'}
               </span>
-            </button>
+            </button> */}
 
             <button
               onClick={() => {
                 onClose();
                 openWishlist();
               }}
-              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-[#7A4B63] transition-colors bg-[#FAF8F8] relative"
+              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-primary transition-colors bg-[#FAF8F8] relative"
             >
-              <Heart className="w-4 h-4 text-[#7A4B63] mb-1" />
+              <Heart className="w-4 h-4 text-primary mb-1" />
               <span className="text-[11px] font-medium text-[#1A1A1A]">Wishlist</span>
               {getWishlistCount() > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#7A4B63] text-white text-[9px] flex items-center justify-center font-bold">
+                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-primary text-[#fefefb] text-[9px] flex items-center justify-center font-bold">
                   {getWishlistCount()}
                 </span>
               )}
@@ -85,12 +85,12 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
                 onClose();
                 openCart();
               }}
-              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-[#7A4B63] transition-colors bg-[#FAF8F8] relative"
+              className="flex flex-col items-center justify-center p-2.5 rounded-lg border border-[#EAE6DF] hover:border-primary transition-colors bg-[#FAF8F8] relative"
             >
-              <ShoppingBag className="w-4 h-4 text-[#7A4B63] mb-1" />
+              <ShoppingBag className="w-4 h-4 text-primary mb-1" />
               <span className="text-[11px] font-medium text-[#1A1A1A]">Cart</span>
               {getCartCount() > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#7A4B63] text-white text-[9px] flex items-center justify-center font-bold">
+                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-primary text-[#fefefb] text-[9px] flex items-center justify-center font-bold">
                   {getCartCount()}
                 </span>
               )}
@@ -110,10 +110,10 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
                 key={link.href}
                 href={link.href}
                 onClick={onClose}
-                className="flex items-center justify-between text-sm font-medium tracking-wider text-[#1A1A1A] hover:text-[#7A4B63] py-2 border-b border-stone-100 transition-colors"
+                className="flex items-center justify-between text-sm font-medium tracking-wider text-[#1A1A1A] hover:text-primary py-2 border-b border-stone-100 transition-colors"
               >
                 <span>{link.label}</span>
-                <span className="text-xs text-[#7A4B63] opacity-60 font-sans">{link.labelAr}</span>
+                <span className="text-xs text-primary opacity-60 font-sans">{link.labelAr}</span>
               </Link>
             ))}
           </nav>
@@ -132,7 +132,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           </div>
 
           <a
-            href="https://wa.me/96170000000?text=Hello%20Rosalie%20Foulard%2C%20I%20have%20an%20inquiry%20about%20your%20silk%20scarves"
+            href="https://wa.me/96170000000?text=Hello%20Alsirat%20Foulard%2C%20I%20have%20an%20inquiry%20about%20your%20silk%20scarves"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2 py-3 rounded-md bg-[#25D366] text-white font-medium text-xs tracking-wide shadow-sm hover:bg-[#1EBE5D] transition-colors"

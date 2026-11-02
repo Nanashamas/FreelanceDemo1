@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -6,6 +6,7 @@ import { FAQS } from '@/data/products';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
 import { STORE_FEATURES } from '@/config/features';
+import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -111,15 +112,13 @@ export default function Footer({ instagramData: propData }: FooterProps) {
   return (
     <footer className="w-full bg-white border-t border-[#EAE6DF] mt-auto">
       {/* سكشن الإنستغرام الديناميكي */}
-      <section className="py-16 bg-[#FAF8F8] border-b border-[#EAE6DF]">
+      <section className="py-16 bg-[#FFFFFF] border-b border-[#FFFFFF]">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md mb-3 transform hover:scale-105 transition-transform">
             <InstagramIcon className="w-7 h-7" />
           </div>
 
-          <p className="text-xs font-semibold tracking-[0.25em] text-[#7A4B63] uppercase">
-            ROSALIE FOULARD
-          </p>
+          
           <h2 className="font-serif text-3xl md:text-4xl text-[#1A1A1A] tracking-wider mt-1 mb-2 font-light">
             FOLLOW US
           </h2>
@@ -128,7 +127,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
             href={clientUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block text-xs md:text-sm text-stone-500 hover:text-[#7A4B63] tracking-widest font-mono mb-8 transition-colors"
+            className="inline-block text-xs md:text-sm text-stone-500 hover:text-primary tracking-widest font-mono mb-8 transition-colors"
           >
             {clientHandle}
           </a>
@@ -154,7 +153,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
                     sizes="(max-width: 768px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-[#7A4B63]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <InstagramIcon className="w-8 h-8 text-white drop-shadow" />
                   </div>
                 </a>
@@ -166,7 +165,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
             href={clientUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#7A4B63] text-white text-xs font-medium tracking-widest uppercase transition-all shadow-md hover:shadow-lg"
+            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#1A1A1A] hover:bg-primary text-[#fefefb] text-xs font-medium tracking-widest uppercase transition-all shadow-md hover:shadow-lg"
           >
             <InstagramIcon className="w-4 h-4" />
             <span>VISIT US ON INSTAGRAM</span>
@@ -178,9 +177,9 @@ export default function Footer({ instagramData: propData }: FooterProps) {
       {/* FAQ */}
       <section id="faq" className="py-16 max-w-4xl mx-auto px-4">
         <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#7A4B63] uppercase">
+          {/* <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
             HAVE QUESTIONS?
-          </p>
+          </p> */}
           <h2 className="font-serif text-3xl md:text-4xl text-[#1A1A1A] font-light mt-1">
             Frequently Asked Questions
           </h2>
@@ -196,12 +195,12 @@ export default function Footer({ instagramData: propData }: FooterProps) {
               <div key={index} className="py-4">
                 <button
                   onClick={() => toggleFaq(index)}
-                  className="w-full flex items-center justify-between text-left py-2 font-sans font-medium text-stone-900 hover:text-[#7A4B63] transition-colors focus:outline-none"
+                  className="w-full flex items-center justify-between text-left py-2 font-sans font-medium text-stone-900 hover:text-primary transition-colors focus:outline-none"
                 >
                   <span className="text-sm md:text-base pr-4">{faq.question}</span>
                   <ChevronDown
                     className={`w-5 h-5 text-stone-400 shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'transform rotate-180 text-[#7A4B63]' : ''
+                      isOpen ? 'transform rotate-180 text-primary' : ''
                     }`}
                   />
                 </button>
@@ -217,13 +216,13 @@ export default function Footer({ instagramData: propData }: FooterProps) {
       </section>
 
       {/* Social Media Badges */}
-      <section id="about" className="py-12 bg-[#FAF8F8] border-t border-[#EAE6DF]">
+      <section id="about" className="py-12 bg-primary border-t border-[#88795c]">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#7A4B63] uppercase mb-2">
+          <p className="text-xs font-semibold tracking-[0.2em] text-white uppercase mb-2">
             FOLLOW US
           </p>
-          <h3 className="font-serif text-3xl md:text-4xl text-[#1A1A1A] font-light tracking-wide mb-8">
-            Rosalie Foulard
+          <h3 className="font-serif text-3xl md:text-4xl text-white font-light tracking-wide mb-8">
+            Alsirat Foulard
           </h3>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
@@ -231,7 +230,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
               href={clientUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
+              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-transparent shadow-md hover:bg-secondary text-stone-900 text-xs font-semibold tracking-wider transition-all hover:scale-105"
             >
               <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center text-white">
                 <InstagramIcon className="w-3 h-3 text-white" />
@@ -243,7 +242,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
+              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-transparent shadow-md hover:bg-secondary text-stone-900 text-xs font-semibold tracking-wider transition-all hover:scale-105"
             >
               <div className="w-5 h-5 rounded-full bg-[#1877F2] flex items-center justify-center text-white">
                 <FacebookIcon className="w-3 h-3 text-white" />
@@ -255,7 +254,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
               href="https://tiktok.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-[#EAE6DF] shadow-sm hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider transition-all hover:scale-105"
+              className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-white border border-transparent shadow-md hover:bg-secondary text-stone-900 text-xs font-semibold tracking-wider transition-all hover:scale-105"
             >
               <div className="w-5 h-5 rounded-full bg-black flex items-center justify-center text-white">
                 <svg className="w-3 h-3 fill-current" viewBox="0 0 24 24">
@@ -266,29 +265,29 @@ export default function Footer({ instagramData: propData }: FooterProps) {
             </a>
           </div>
 
-          <div className="max-w-xl mx-auto text-xs text-stone-400 border-t border-[#EAE6DF] pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p>&copy; 2026 Rosalie Foulard. All rights reserved.</p>
+          <div className="max-w-xl mx-auto text-xs text-white/70 border-t border-white/15 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p>&copy; 2026 Alsirat Foulard. All rights reserved.</p>
             <p className="italic">Stories Woven in Silk. Bursa & Beirut.</p>
           </div>
         </div>
       </section>
 
       {/* WhatsApp Button */}
-      {STORE_FEATURES.enableWhatsAppButton && (
+      {/* {STORE_FEATURES.enableWhatsAppButton && (
       <a
-        href="https://wa.me/96171054537?text=Hello%20Rosalie%20Foulard%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20silk%20scarf."
+        href="https://wa.me/96171054537?text=Hello%20Alsirat%20Foulard%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20silk%20scarf."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:bg-[#20ba5a] hover:scale-110 active:scale-95 transition-all duration-300 group"
         aria-label="Chat on WhatsApp"
-        title="Chat with Rosalie Boutique Concierge"
+        title="Chat with Alsirat Boutique Concierge"
       >
-        <MessageCircle className="w-7 h-7 fill-current" />
-        <span className="absolute right-full mr-3 px-3 py-1.5 bg-[#1A1A1A] text-white text-xs rounded-md shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        <WhatsAppIcon className="w-7 h-7 fill-current" />
+        <span className="absolute right-full mr-3 px-3 py-1.5 bg-[#1A1A1A] text-[#fefefb] text-xs rounded-md shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
           Order via WhatsApp Concierge
         </span>
-      </a>
-      )}
+      </a> */}
+      {/* )} */}
     </footer>
   );
 }

@@ -1,5 +1,5 @@
--- ==============================================================================
--- ROSALIE FOULARD — SUPABASE PRODUCTION DATABASE SCHEMA & SEED DATA
+﻿-- ==============================================================================
+-- ALSIRAT FOULARD — SUPABASE PRODUCTION DATABASE SCHEMA & SEED DATA
 -- Run this in your Supabase Project -> SQL Editor
 -- ==============================================================================
 
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS public.products (
 CREATE INDEX IF NOT EXISTS idx_products_slug ON public.products(slug);
 CREATE INDEX IF NOT EXISTS idx_products_created_at ON public.products(created_at DESC);
 
--- 2. ORDERS TABLE (Matching exact Rosalie Foulard checkout specifications)
+-- 2. ORDERS TABLE (Matching exact Alsirat Foulard checkout specifications)
 CREATE TABLE IF NOT EXISTS public.orders (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   order_number TEXT UNIQUE DEFAULT ('RF-' || UPPER(SUBSTRING(gen_random_uuid()::text FROM 1 FOR 8))),
@@ -173,7 +173,7 @@ DROP POLICY IF EXISTS "Authenticated can delete product images" ON storage.objec
 CREATE POLICY "Authenticated can delete product images"
   ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'product-images');
 
--- 7. INITIAL SEED CATALOG (10 Authentic Rosalie Foulards)
+-- 7. INITIAL SEED CATALOG (10 Authentic Alsirat Foulards)
 INSERT INTO public.products (
   slug, name, name_ar, price, dimensions, origin, composition, description, description_ar, in_stock, inventory, images, variants, category, featured, new_arrival, hot_sale, rating, reviews_count
 ) VALUES

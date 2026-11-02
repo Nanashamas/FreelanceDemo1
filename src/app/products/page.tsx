@@ -68,22 +68,22 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-stone-500 hover:text-[#7A4B63] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-stone-500 hover:text-primary transition-colors group"
           >
-            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-stone-400 group-hover:text-[#7A4B63]" />
+            <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-stone-400 group-hover:text-primary" />
             <span>BACK TO HOME</span>
           </Link>
         </div>
 
         {/* ترويسة الصفحة */}
         <div className="text-center mb-14">
-          <span className="text-xs font-semibold tracking-[0.25em] text-[#7A4B63] uppercase">
+          <span className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">
             COLLECTION
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-light text-stone-900 tracking-wider mt-1 uppercase">
             {pageTitle}
           </h1>
-          <div className="w-16 h-0.5 bg-[#7A4B63] mx-auto mt-3" />
+          <div className="w-16 h-0.5 bg-primary mx-auto mt-3" />
           <p className="text-xs md:text-sm text-stone-500 max-w-lg mx-auto mt-3 font-light">
             {pageSubtitle}
           </p>

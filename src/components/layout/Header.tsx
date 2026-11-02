@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -119,7 +119,7 @@ export default function Header() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 -ml-2 text-stone-700 hover:text-[#7A4B63] lg:hidden rounded-md focus:outline-none"
+                className="p-2 -ml-2 text-stone-700 hover:text-primary lg:hidden rounded-md focus:outline-none"
                 aria-label="Open mobile menu"
               >
                 <Menu className="w-6 h-6" />
@@ -127,16 +127,16 @@ export default function Header() {
 
               <Link href="/" className="group flex flex-col items-start select-none">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full border border-[#7A4B63] flex items-center justify-center text-[#7A4B63] font-serif font-bold text-base leading-none group-hover:bg-[#7A4B63] group-hover:text-white transition-all">
-                    R
+                  <div className="w-7 h-7 rounded-full border border-primary flex items-center justify-center text-primary font-serif font-bold text-base leading-none group-hover:bg-primary group-hover:text-[#fefefb] transition-all">
+                    L
                   </div>
-                  <span className="font-serif tracking-[0.22em] text-2xl md:text-3xl font-light text-[#1A1A1A] group-hover:text-[#7A4B63] transition-colors">
-                    ROSALIE
+                  <span className="font-serif tracking-[0.22em] text-2xl md:text-3xl font-light text-[#1A1A1A] group-hover:text-primary transition-colors">
+                    Al SIRAT
                   </span>
                 </div>
-                <span className="text-[10px] md:text-[11px] text-stone-500 tracking-[0.25em] uppercase font-sans pl-9 -mt-1 group-hover:text-[#7A4B63] transition-colors">
+                {/* <span className="text-[10px] md:text-[11px] text-stone-500 tracking-[0.25em] uppercase font-sans pl-9 -mt-1 group-hover:text-primary transition-colors">
                   Stories Woven in Silk.
-                </span>
+                </span> */}
               </Link>
             </div>
 
@@ -149,11 +149,11 @@ export default function Header() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => searchQuery.trim().length > 1 && setIsSearchOpen(true)}
                   placeholder="Search product..."
-                  className="w-full bg-[#FAF8F8] border border-[#EAE6DF] focus:border-[#7A4B63] rounded-sm py-2.5 pl-4 pr-12 text-sm text-[#1A1A1A] placeholder-stone-400 focus:outline-none transition-colors"
+                  className="w-full bg-[#FAF8F8] border border-[#EAE6DF] focus:border-primary rounded-sm py-2.5 pl-4 pr-12 text-sm text-[#1A1A1A] placeholder-stone-400 focus:outline-none transition-colors"
                 />
                 <button
                   type="submit"
-                  className="absolute right-0 top-0 bottom-0 px-4 bg-[#7A4B63] hover:bg-[#5D3346] text-white flex items-center justify-center transition-colors rounded-r-sm cursor-pointer"
+                  className="absolute right-0 top-0 bottom-0 px-4 bg-primary hover:bg-[#88795c] text-[#fefefb] flex items-center justify-center transition-colors rounded-r-sm cursor-pointer"
                   aria-label="Search button"
                 >
                   <Search className="w-4 h-4" />
@@ -186,7 +186,7 @@ export default function Header() {
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-medium text-stone-900 group-hover:text-[#7A4B63] truncate">
+                            <h4 className="text-sm font-medium text-stone-900 group-hover:text-primary truncate">
                               {product.name}
                             </h4>
                             <p className="text-xs text-stone-500">
@@ -197,7 +197,7 @@ export default function Header() {
                             <span className="text-sm font-semibold text-[#1A1A1A]">
                               ${product.price.toFixed(2)}
                             </span>
-                            <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#7A4B63] ml-auto mt-1 transition-transform group-hover:translate-x-1" />
+                            <ArrowRight className="w-3.5 h-3.5 text-stone-400 group-hover:text-primary ml-auto mt-1 transition-transform group-hover:translate-x-1" />
                           </div>
                         </Link>
                       ))}
@@ -224,7 +224,7 @@ export default function Header() {
                       openAuth();
                     }
                   }}
-                  className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer focus:outline-none"
+                  className="relative p-2 text-stone-700 hover:text-primary transition-colors group cursor-pointer focus:outline-none"
                   aria-label="User Account"
                   title={user ? `Signed in as ${user.email || user.name || 'User'}` : 'Sign in'}
                 >
@@ -251,7 +251,7 @@ export default function Header() {
                       <Link
                         href="/#faq"
                         onClick={() => setIsAccountDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-2.5 py-2 text-xs text-stone-700 hover:text-[#7A4B63] hover:bg-[#FAF8F8] rounded transition-colors"
+                        className="flex items-center gap-2.5 px-2.5 py-2 text-xs text-stone-700 hover:text-primary hover:bg-[#FAF8F8] rounded transition-colors"
                       >
                         <PackageCheck className="w-4 h-4 text-stone-400" />
                         <span>Shipping & Delivery Policy</span>
@@ -275,12 +275,12 @@ export default function Header() {
               {/* Wishlist icon with badge counter */}
               <button
                 onClick={openWishlist}
-                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer"
+                className="relative p-2 text-stone-700 hover:text-primary transition-colors group cursor-pointer"
                 aria-label="Wishlist"
                 title="View Saved Scarves"
               >
                 <Heart className="w-5 h-5 stroke-[1.8]" />
-                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-[#7A4B63] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-primary text-[#fefefb] text-[10px] font-bold flex items-center justify-center leading-none">
                   {hasMounted ? getWishlistCount() : 0}
                 </span>
               </button>
@@ -288,12 +288,12 @@ export default function Header() {
               {/* Cart Bag icon with live counter */}
               <button
                 onClick={openCart}
-                className="relative p-2 text-stone-700 hover:text-[#7A4B63] transition-colors group cursor-pointer"
+                className="relative p-2 text-stone-700 hover:text-primary transition-colors group cursor-pointer"
                 aria-label="Shopping Cart"
                 title="View Bag"
               >
                 <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
-                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-[#7A4B63] text-white text-[10px] font-bold flex items-center justify-center leading-none">
+                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-primary text-[#fefefb] text-[10px] font-bold flex items-center justify-center leading-none">
                   {hasMounted ? getCartCount() : 0}
                 </span>
               </button>
@@ -308,11 +308,11 @@ export default function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search product..."
-                className="w-full bg-[#FAF8F8] border border-[#EAE6DF] focus:border-[#7A4B63] rounded-sm py-2 pl-3 pr-10 text-xs text-[#1A1A1A] placeholder-stone-400 focus:outline-none"
+                className="w-full bg-[#FAF8F8] border border-[#EAE6DF] focus:border-primary rounded-sm py-2 pl-3 pr-10 text-xs text-[#1A1A1A] placeholder-stone-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="absolute right-0 top-0 bottom-0 px-3 bg-[#7A4B63] text-white flex items-center justify-center rounded-r-sm cursor-pointer"
+                className="absolute right-0 top-0 bottom-0 px-3 bg-primary text-[#fefefb] flex items-center justify-center rounded-r-sm cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
               </button>
@@ -327,7 +327,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/"
-                  className="relative py-1 hover:text-[#7A4B63] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#7A4B63] after:transition-all after:duration-300"
+                  className="relative py-1 hover:text-primary transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all after:duration-300"
                 >
                   HOME
                 </Link>
@@ -335,7 +335,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/#our-scarves"
-                  className="relative py-1 hover:text-[#7A4B63] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#7A4B63] after:transition-all after:duration-300"
+                  className="relative py-1 hover:text-primary transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all after:duration-300"
                 >
                   OUR SCARVES
                 </Link>
@@ -343,7 +343,7 @@ export default function Header() {
               <li>
                 <Link
                   href="/#about"
-                  className="relative py-1 hover:text-[#7A4B63] transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-[#7A4B63] after:transition-all after:duration-300"
+                  className="relative py-1 hover:text-primary transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all after:duration-300"
                 >
                   ABOUT 
                 </Link>

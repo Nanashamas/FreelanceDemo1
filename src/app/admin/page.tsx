@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -176,7 +176,7 @@ export default function AdminPage() {
           id: `${generatedSlug}-std`,
           nameEn: 'Standard Edition',
           nameAr: 'النسخة القياسية',
-          colorCode: '#7A4B63',
+          colorCode: '#a29376',
           stock: parseInt(inventory, 10) || 10,
         },
       ],
@@ -243,12 +243,12 @@ export default function AdminPage() {
           {/* Header Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-[#E5E7EB] pb-6 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#7A4B63]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                 <Sparkles className="w-4 h-4" />
                 <span>Boutique Catalog Manager</span>
               </div>
               <h1 className="text-3xl font-bold font-serif text-stone-900 mt-1">
-                Rosalie Foulard Admin
+                Alsirat Foulard Admin
               </h1>
               <p className="text-xs text-stone-500 mt-1">
                 Upload silk foulard collections, update live inventory, and manage product listings.
@@ -257,7 +257,7 @@ export default function AdminPage() {
 
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-[#7A4B63] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-stone-600 hover:text-primary transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Storefront</span>
@@ -267,7 +267,7 @@ export default function AdminPage() {
           {!isAuthenticated ? (
             /* PIN / Password Auth Gate */
             <div className="max-w-md mx-auto bg-white p-8 rounded-sm border border-[#E5E7EB] shadow-md">
-              <div className="w-12 h-12 rounded-full bg-[#FAF5F7] text-[#7A4B63] flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 rounded-full bg-[#FAF5F7] text-primary flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-6 h-6" />
               </div>
               <h2 className="text-xl font-bold text-center text-stone-900 font-serif mb-2">
@@ -294,13 +294,13 @@ export default function AdminPage() {
                     value={adminPin}
                     onChange={(e) => setAdminPin(e.target.value)}
                     placeholder="Enter passcode (default: rosalie2026)"
-                    className="w-full px-3 py-2.5 text-sm border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                    className="w-full px-3 py-2.5 text-sm border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                     required
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-bold uppercase tracking-wider rounded transition-colors"
+                  className="w-full py-3 bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-bold uppercase tracking-wider rounded transition-colors"
                 >
                   Unlock Admin Portal
                 </button>
@@ -312,7 +312,7 @@ export default function AdminPage() {
               {/* Product Creation Form (7 cols) */}
               <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-sm border border-[#E5E7EB] shadow-sm">
                 <h2 className="text-xl font-bold font-serif text-stone-900 mb-1 flex items-center gap-2">
-                  <PlusCircle className="w-5 h-5 text-[#7A4B63]" />
+                  <PlusCircle className="w-5 h-5 text-primary" />
                   <span>Add New Silk Foulard</span>
                 </h2>
                 <p className="text-xs text-stone-500 mb-6">
@@ -352,7 +352,7 @@ export default function AdminPage() {
                           }
                         }}
                         placeholder="e.g. Royal Ottoman Silk"
-                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                         required
                       />
                     </div>
@@ -367,7 +367,7 @@ export default function AdminPage() {
                         value={nameAr}
                         onChange={(e) => setNameAr(e.target.value)}
                         placeholder="e.g. فولار الحرير العثماني"
-                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                       />
                     </div>
                   </div>
@@ -382,7 +382,7 @@ export default function AdminPage() {
                         step="0.01"
                         value={price}
                         onChange={(e) => setPrice(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                         required
                       />
                     </div>
@@ -396,7 +396,7 @@ export default function AdminPage() {
                         step="0.01"
                         value={originalPrice}
                         onChange={(e) => setOriginalPrice(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                       />
                     </div>
 
@@ -408,7 +408,7 @@ export default function AdminPage() {
                         type="number"
                         value={inventory}
                         onChange={(e) => setInventory(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                        className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                         required
                       />
                     </div>
@@ -428,7 +428,7 @@ export default function AdminPage() {
                       ) : (
                         <UploadCloud className="w-8 h-8 text-stone-400 mx-auto mb-2" />
                       )}
-                      <label className="inline-block px-3 py-1.5 bg-white border border-[#E5E7EB] hover:border-[#7A4B63] text-stone-700 text-[11px] font-semibold rounded cursor-pointer transition-colors">
+                      <label className="inline-block px-3 py-1.5 bg-white border border-[#E5E7EB] hover:border-primary text-stone-700 text-[11px] font-semibold rounded cursor-pointer transition-colors">
                         {uploadingFlat ? 'Uploading...' : 'Choose File'}
                         <input
                           type="file"
@@ -452,7 +452,7 @@ export default function AdminPage() {
                       ) : (
                         <UploadCloud className="w-8 h-8 text-stone-400 mx-auto mb-2" />
                       )}
-                      <label className="inline-block px-3 py-1.5 bg-white border border-[#E5E7EB] hover:border-[#7A4B63] text-stone-700 text-[11px] font-semibold rounded cursor-pointer transition-colors">
+                      <label className="inline-block px-3 py-1.5 bg-white border border-[#E5E7EB] hover:border-primary text-stone-700 text-[11px] font-semibold rounded cursor-pointer transition-colors">
                         {uploadingModel ? 'Uploading...' : 'Choose File'}
                         <input
                           type="file"
@@ -474,7 +474,7 @@ export default function AdminPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Hand-woven Bursa mulberry silk with double-sided luminous luster."
-                      className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-[#7A4B63]"
+                      className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                     />
                   </div>
 
@@ -484,7 +484,7 @@ export default function AdminPage() {
                         type="checkbox"
                         checked={newArrival}
                         onChange={(e) => setNewArrival(e.target.checked)}
-                        className="rounded accent-[#7A4B63]"
+                        className="rounded accent-primary"
                       />
                       <span>Mark as "New Arrival"</span>
                     </label>
@@ -494,7 +494,7 @@ export default function AdminPage() {
                         type="checkbox"
                         checked={featured}
                         onChange={(e) => setFeatured(e.target.checked)}
-                        className="rounded accent-[#7A4B63]"
+                        className="rounded accent-primary"
                       />
                       <span>Feature on Homepage</span>
                     </label>
@@ -503,7 +503,7 @@ export default function AdminPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-bold uppercase tracking-widest rounded shadow-sm transition-colors disabled:opacity-50 mt-4"
+                    className="w-full py-3.5 bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-bold uppercase tracking-widest rounded shadow-sm transition-colors disabled:opacity-50 mt-4"
                   >
                     {submitting ? 'Saving to Database...' : 'PUBLISH PRODUCT TO STORE'}
                   </button>
@@ -515,12 +515,12 @@ export default function AdminPage() {
                 <div className="bg-white p-6 rounded-sm border border-[#E5E7EB] shadow-sm">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-base font-bold font-serif text-stone-900 flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-[#7A4B63]" />
+                      <Layers className="w-4 h-4 text-primary" />
                       <span>Live Inventory ({productList.length})</span>
                     </h3>
                     <button
                       onClick={fetchProducts}
-                      className="text-[11px] font-semibold text-[#7A4B63] hover:underline"
+                      className="text-[11px] font-semibold text-primary hover:underline"
                     >
                       Refresh
                     </button>
@@ -533,7 +533,7 @@ export default function AdminPage() {
                       {productList.map((p) => (
                         <div
                           key={p.id}
-                          className="flex items-center gap-3 p-2.5 rounded border border-[#E5E7EB] hover:border-[#7A4B63] transition-colors bg-white"
+                          className="flex items-center gap-3 p-2.5 rounded border border-[#E5E7EB] hover:border-primary transition-colors bg-white"
                         >
                           <div className="relative w-12 h-12 bg-stone-100 rounded overflow-hidden shrink-0">
                             {p.images.flat ? (
@@ -545,7 +545,7 @@ export default function AdminPage() {
                           <div className="flex-1 min-w-0">
                             <h4 className="text-xs font-bold text-stone-900 truncate">{p.name}</h4>
                             <div className="flex items-center gap-2 text-[11px] text-stone-500 mt-0.5">
-                              <span className="font-semibold text-[#7A4B63]">${p.price.toFixed(2)}</span>
+                              <span className="font-semibold text-primary">${p.price.toFixed(2)}</span>
                               <span>•</span>
                               <span>Stock: {p.inventory}</span>
                             </div>
@@ -553,7 +553,7 @@ export default function AdminPage() {
                           <Link
                             href={`/products/${p.slug}`}
                             target="_blank"
-                            className="p-1.5 text-stone-400 hover:text-[#7A4B63] rounded hover:bg-stone-50"
+                            className="p-1.5 text-stone-400 hover:text-primary rounded hover:bg-stone-50"
                             title="View on store"
                           >
                             <Eye className="w-4 h-4" />

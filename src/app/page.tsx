@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import DeliveryTicker from '@/components/layout/DeliveryTicker';
@@ -125,7 +125,7 @@ export default async function HomePage() {
 
       <main className="flex-1 bg-white">
         {/* 1. Hero Editorial Banner */}
-        <section className="relative w-full min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-[#FAF8F8] overflow-hidden flex items-center border-b border-[#EAE6DF]">
+        <section className="relative w-full min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-white overflow-hidden flex items-center border-b border-stone-100">
           <div className="absolute inset-0 z-0">
             <Image
               src={heroSettings.image_url}
@@ -134,28 +134,28 @@ export default async function HomePage() {
               priority
               className="object-cover object-center lg:object-[center_35%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent lg:from-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent lg:from-black/40" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-end">
-            <div className="max-w-xl text-white space-y-3 drop-shadow-md">
+            <div className="max-w-xl text-white space-y-3.5 drop-shadow-md">
               <span className="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-semibold tracking-widest uppercase">
                 {heroSettings.tag}
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light tracking-wide text-white leading-tight">
                 {heroSettings.title}
               </h1>
-              <p className="text-lg sm:text-xl font-light text-white/90 tracking-wide">
+              <p className="text-lg sm:text-xl font-light text-white/95 tracking-wide">
                 {heroSettings.subtitle}
               </p>
-              <p className="text-sm text-white/80 font-light max-w-md">
+              <p className="text-sm text-white/85 font-light max-w-md leading-relaxed">
                 {heroSettings.description}
               </p>
 
-              <div className="pt-4 flex flex-wrap items-center gap-4">
+              <div className="pt-3 flex flex-wrap items-center gap-4">
                 <a
                   href={heroSettings.button_link}
-                  className="px-8 py-3.5 rounded-sm bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-semibold tracking-[0.2em] uppercase transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
+                  className="px-9 py-3.5 rounded-none bg-primary hover:bg-[#88795c] active:bg-[#4D0026] text-[#fefefb] text-xs font-semibold tracking-[0.25em] uppercase transition-all shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-95"
                 >
                   {heroSettings.button_text}
                 </a>
@@ -165,62 +165,64 @@ export default async function HomePage() {
         </section>
 
         {/* 2. Section: "OUR SCARVES" */}
-        <section id="our-scarves" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <span className="text-[11px] font-semibold tracking-[0.25em] text-[#7A4B63] uppercase block mb-1">
-                SIGNATURE COLLECTION
-              </span>
-              <h2 className="font-serif text-2xl md:text-4xl font-light text-[#1A1A1A] tracking-wider uppercase">
-                OUR SCARVES
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-[#7A4B63] transition-colors uppercase shrink-0"
-            >
-              <span>SEE ALL</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
-            {ourScarves.map((product, idx) => (
-              <div
-                key={product.id}
-                className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
-                  idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
-                }`}
-              >
-                <ProductCard product={product} priority={idx < 4} />
+        <section id="our-scarves" className="py-16 md:py-20 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-primary uppercase block mb-1">
+                  SIGNATURE COLLECTION
+                </span> */}
+                <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
+                  OUR SCARVES
+                </h2>
               </div>
-            ))}
+              <Link
+                href="/products"
+                className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
+              >
+                <span>SEE ALL</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+              {ourScarves.map((product, idx) => (
+                <div
+                  key={product.id}
+                  className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
+                    idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
+                  }`}
+                >
+                  <ProductCard product={product} priority={idx < 4} />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* 3. Section: "NEW ARRIVALS" */}
+        {/* 3. Section: "NEW ARRIVALS" (Seamless canvas with subtle luxury divider) */}
         {newArrivals.length > 0 && (
-          <section id="new-arrivals" className="py-14 bg-[#FAF8F8] border-y border-[#EAE6DF] overflow-hidden">
+          <section id="new-arrivals" className="py-16 md:py-20 bg-white border-t border-stone-100 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className="font-serif text-2xl md:text-4xl font-light text-[#1A1A1A] tracking-wider uppercase">
+                  {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-accent uppercase block mb-1">
+                    FRESH OFF THE LOOM
+                  </span> */}
+                  <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
                     NEW ARRIVALS
                   </h2>
-                  {/* <p className="text-xs text-stone-500 font-light mt-0.5">
-                    Newly released seasonal botanical patterns
-                  </p> */}
                 </div>
                 <Link
                   href="/products?filter=new-arrivals"
-                  className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-[#7A4B63] transition-colors uppercase shrink-0"
+                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
                 >
                   <span>SEE ALL</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
-              <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
+              <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
                 {newArrivals.map((product, idx) => (
                   <div
                     key={product.id}
@@ -236,38 +238,40 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* 4. Section: "HOT SALES" */}
+        {/* 4. Section: "HOT SALES" (Seamless canvas with subtle luxury divider) */}
         {hotSales.length > 0 && (
-          <section id="hot-sales" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                <h2 className="font-serif text-2xl md:text-4xl font-light text-[#1A1A1A] tracking-wider uppercase">
-                  HOT SALES
-                </h2>
-                {/* <p className="text-xs text-stone-500 font-light mt-0.5">
-                  Client favorites in high demand • Limited quantities remaining
-                </p> */}
-              </div>
-              <Link
-                href="/products?filter=hot-sales"
-                className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-[#7A4B63] transition-colors uppercase shrink-0"
-              >
-                <span>SEE ALL</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
-              {hotSales.map((product, idx) => (
-                <div
-                  key={`hot-${product.id}`}
-                  className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
-                    idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
-                  }`}
-                >
-                  <ProductCard product={product} />
+          <section id="hot-sales" className="py-16 md:py-20 bg-white border-t border-stone-100 overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between mb-8">
+                <div>
+                  {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-primary uppercase block mb-1">
+                    CLIENT FAVORITES
+                  </span> */}
+                  <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
+                    HOT SALES
+                  </h2>
                 </div>
-              ))}
+                <Link
+                  href="/products?filter=hot-sales"
+                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
+                >
+                  <span>SEE ALL</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+                {hotSales.map((product, idx) => (
+                  <div
+                    key={`hot-${product.id}`}
+                    className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
+                      idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
+                    }`}
+                  >
+                    <ProductCard product={product} />
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -282,6 +286,9 @@ export default async function HomePage() {
     </>
   );
 }
+
+
+
 
 // import React from 'react';
 // import Image from 'next/image';
@@ -403,7 +410,7 @@ export default async function HomePage() {
 //               <div className="pt-4 flex flex-wrap items-center gap-4">
 //                 <a
 //                   href={heroSettings.button_link}
-//                   className="px-8 py-3.5 rounded-sm bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-semibold tracking-[0.2em] uppercase transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
+//                   className="px-8 py-3.5 rounded-sm bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-semibold tracking-[0.2em] uppercase transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
 //                 >
 //                   {heroSettings.button_text}
 //                 </a>
@@ -415,13 +422,13 @@ export default async function HomePage() {
 //         {/* 4. Main Catalog Section: "OUR SCARVES" */}
 //         <section id="our-scarves" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //           <div className="text-center mb-12">
-//             <span className="text-xs font-semibold tracking-[0.25em] text-[#7A4B63] uppercase">
+//             <span className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">
 //               SIGNATURE COLLECTION
 //             </span>
 //             <h2 className="font-serif text-3xl md:text-5xl font-light text-[#1A1A1A] tracking-wider mt-1 uppercase">
 //               OUR SCARVES
 //             </h2>
-//             <div className="w-16 h-0.5 bg-[#7A4B63] mx-auto mt-3" />
+//             <div className="w-16 h-0.5 bg-primary mx-auto mt-3" />
 //             <p className="text-xs md:text-sm text-stone-500 max-w-lg mx-auto mt-3 font-light">
 //               Meticulously woven from 100% pure silk, each foulard tells a story of refined femininity and timeless Turkish craftsmanship.
 //             </p>
@@ -453,7 +460,7 @@ export default async function HomePage() {
 //                 </div>
 //                 <Link
 //                   href="/products?filter=new-arrivals"
-//                   className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-[#7A4B63] transition-colors uppercase"
+//                   className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-primary transition-colors uppercase"
 //                 >
 //                   <span>SEE ALL</span>
 //                   <ArrowRight className="w-3.5 h-3.5" />
@@ -489,7 +496,7 @@ export default async function HomePage() {
 //               </div>
 //               <Link
 //                 href="/products?filter=hot-sales"
-//                 className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-[#7A4B63] transition-colors uppercase"
+//                 className="flex items-center gap-1 text-xs font-semibold tracking-wider text-stone-800 hover:text-primary transition-colors uppercase"
 //               >
 //                 <span>SEE ALL</span>
 //                 <ArrowRight className="w-3.5 h-3.5" />

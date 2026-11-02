@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Image from 'next/image';
@@ -34,7 +34,7 @@ export default function WishlistDrawer() {
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#EAE6DF] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-[#7A4B63] fill-current" />
+            <Heart className="w-5 h-5 text-primary fill-current" />
             <h2 className="font-serif text-xl text-[#1A1A1A] font-medium tracking-wide">
               Saved Scarves
             </h2>
@@ -54,7 +54,7 @@ export default function WishlistDrawer() {
         <div className="flex-1 overflow-y-auto px-6 divide-y divide-[#EAE6DF]">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-16 px-4 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#FAF5F7] text-[#7A4B63] flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-[#FAF5F7] text-primary flex items-center justify-center">
                 <Heart className="w-8 h-8" />
               </div>
               <h3 className="font-serif text-xl text-stone-900 font-light">
@@ -65,7 +65,7 @@ export default function WishlistDrawer() {
               </p>
               <button
                 onClick={closeWishlist}
-                className="px-6 py-2.5 rounded bg-[#7A4B63] hover:bg-[#5D3346] text-white text-xs font-semibold tracking-wider uppercase transition-colors"
+                className="px-6 py-2.5 rounded bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-semibold tracking-wider uppercase transition-colors"
               >
                 Explore Collection
               </button>
@@ -93,7 +93,7 @@ export default function WishlistDrawer() {
                   <Link
                     href={`/products/${product.slug}`}
                     onClick={closeWishlist}
-                    className="font-medium text-sm text-[#1A1A1A] hover:text-[#7A4B63] transition-colors truncate block"
+                    className="font-medium text-sm text-[#1A1A1A] hover:text-primary transition-colors truncate block"
                   >
                     {product.name}
                   </Link>
@@ -106,7 +106,7 @@ export default function WishlistDrawer() {
 
                   <button
                     onClick={() => handleMoveToCart(product)}
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#7A4B63] hover:text-[#5D3346] transition-colors"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-[#88795c] transition-colors"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
                     <span>Move to Bag</span>
@@ -131,7 +131,7 @@ export default function WishlistDrawer() {
           <div className="p-6 bg-[#FAF8F8] border-t border-[#EAE6DF]">
             <button
               onClick={closeWishlist}
-              className="w-full py-3 rounded bg-white border border-[#EAE6DF] hover:border-[#7A4B63] text-stone-800 text-xs font-semibold tracking-wider uppercase transition-colors"
+              className="w-full py-3 rounded bg-white border border-[#EAE6DF] hover:border-primary text-stone-800 text-xs font-semibold tracking-wider uppercase transition-colors"
             >
               Continue Browsing
             </button>

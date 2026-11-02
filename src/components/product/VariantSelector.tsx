@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import { Variant } from '@/types/product';
@@ -50,7 +50,7 @@ export default function VariantSelector({
               <button
                 key={variant.id}
                 type="button"
-                className="py-2.5 px-3 bg-[#7A4B63] text-white border border-[#7A4B63] text-xs font-semibold tracking-wide flex items-center justify-between rounded-xs shadow-xs transition-colors"
+                className="py-2.5 px-3 bg-primary text-[#fefefb] border border-primary text-xs font-semibold tracking-wide flex items-center justify-between rounded-xs shadow-xs transition-colors"
               >
                 <span className="truncate">{variant.nameEn}</span>
                 <span className="truncate ml-1 font-sans">{variant.nameAr}</span>
@@ -63,7 +63,7 @@ export default function VariantSelector({
               key={variant.id}
               type="button"
               onClick={() => onSelectVariant(variant)}
-              className="py-2.5 px-3 bg-white text-stone-800 border border-[#EAE6DF] hover:border-[#7A4B63] hover:text-[#7A4B63] text-xs font-medium tracking-wide flex items-center justify-between rounded-xs transition-all"
+              className="py-2.5 px-3 bg-white text-stone-800 border border-[#EAE6DF] hover:border-primary hover:text-primary text-xs font-medium tracking-wide flex items-center justify-between rounded-xs transition-all"
             >
               <span className="truncate">{variant.nameEn}</span>
               <span className="truncate ml-1 text-stone-500 font-sans">{variant.nameAr}</span>
