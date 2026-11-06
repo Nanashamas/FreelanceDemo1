@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import DeliveryTicker from '@/components/layout/DeliveryTicker';
@@ -22,12 +22,12 @@ export default async function HomePage() {
   let productsList: Product[] = [];
   let heroSettings = {
     image_url: '/images/hero/hero-banner.webp',
-    tag: 'Artisanal Turkish Silk • 145 cm',
-    title: 'Pure Silk Heritage',
+    tag: 'Made in Turkey  ',
+    title: 'Pure Heritage',
     subtitle: 'Haute Élégançe',
-    description: 'Discover timeless artistry and handcrafted Bursa silk foulards.',
+    description: 'Discover timeless artistry and handcrafted Bursa shoes.',
     button_text: 'SHOP NOW',
-    button_link: '#our-scarves',
+    button_link: '#our-shoes',
   };
 
   // إعدادات الإنستغرام الافتراضية
@@ -106,8 +106,8 @@ export default async function HomePage() {
     productsList = PRODUCTS;
   }
 
-  // جميع المنتجات لقسم OUR SCARVES
-  const ourScarves = productsList;
+  // جميع المنتجات لقسم OUR SHOES
+  const ourShoes = productsList;
 
   // فلاتر الأقسام الصارمة
   const newArrivals = productsList.filter(
@@ -164,8 +164,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 2. Section: "OUR SCARVES" */}
-        <section id="our-scarves" className="py-16 md:py-20 overflow-hidden">
+        {/* 2. Section: "OUR SHOES" */}
+        <section id="our-shoes" className="py-16 md:py-20 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-8">
               <div>
@@ -173,7 +173,7 @@ export default async function HomePage() {
                   SIGNATURE COLLECTION
                 </span> */}
                 <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
-                  OUR SCARVES
+                  OUR SHOES
                 </h2>
               </div>
               <Link
@@ -186,7 +186,7 @@ export default async function HomePage() {
             </div>
 
             <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
-              {ourScarves.map((product, idx) => (
+              {ourShoes.map((product, idx) => (
                 <div
                   key={product.id}
                   className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
@@ -310,12 +310,12 @@ export default async function HomePage() {
 //   let productsList: Product[] = [];
 //   let heroSettings = {
 //     image_url: '/images/hero/hero-banner.webp',
-//     tag: 'Artisanal Turkish Silk • 145 cm',
-//     title: 'Pure Silk Heritage',
+//     tag: 'Artisanal Turkish • 145 cm',
+//     title: 'Pure Heritage',
 //     subtitle: 'Haute Élégançe',
-//     description: 'Discover timeless artistry and handcrafted Bursa silk foulards.',
+//     description: 'Discover timeless artistry and handcrafted Bursa shoes.',
 //     button_text: 'SHOP NOW',
-//     button_link: '#our-scarves',
+//     button_link: '#our-shoes',
 //   };
 //   let instagramPosts: any[] = [];
 
@@ -357,7 +357,7 @@ export default async function HomePage() {
 //     productsList = PRODUCTS;
 //   }
 
-//   const displayScarves = productsList;
+//   const displayShoes = productsList;
 
 //   // فلاتر الأقسام (New Arrivals & Hot Sales)
 //   const filteredNewArrivals = productsList.filter(
@@ -419,23 +419,23 @@ export default async function HomePage() {
 //           </div>
 //         </section>
 
-//         {/* 4. Main Catalog Section: "OUR SCARVES" */}
-//         <section id="our-scarves" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         {/* 4. Main Catalog Section: "OUR SHOES" */}
+//         <section id="our-shoes" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //           <div className="text-center mb-12">
 //             <span className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">
 //               SIGNATURE COLLECTION
 //             </span>
 //             <h2 className="font-serif text-3xl md:text-5xl font-light text-[#1A1A1A] tracking-wider mt-1 uppercase">
-//               OUR SCARVES
+//               OUR SHOES
 //             </h2>
 //             <div className="w-16 h-0.5 bg-primary mx-auto mt-3" />
 //             <p className="text-xs md:text-sm text-stone-500 max-w-lg mx-auto mt-3 font-light">
-//               Meticulously woven from 100% pure silk, each foulard tells a story of refined femininity and timeless Turkish craftsmanship.
+//               Meticulously woven from 100% pure, each shoe tells a story of refined femininity and timeless Turkish craftsmanship.
 //             </p>
 //           </div>
 
 //           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
-//             {displayScarves.map((product, idx) => (
+//             {displayShoes.map((product, idx) => (
 //               <ProductCard
 //                 key={product.id}
 //                 product={product}

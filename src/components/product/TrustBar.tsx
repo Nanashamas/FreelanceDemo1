@@ -36,7 +36,7 @@ export default function TrustBar() {
               RETURNS | EXCHANGES
             </h4>
             <p className="text-xs text-stone-600 leading-relaxed font-light">
-              To uphold pristine luxury hygiene standards for intimate pure silk wear, returns and exchanges are not allowed. Thank you for your understanding.
+              To uphold pristine luxury hygiene standards for intimate pure wear, returns and exchanges are not allowed. Thank you for your understanding.
             </p>
           </div>
         </div>

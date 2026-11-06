@@ -69,7 +69,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
           }`}
         >
           <ZoomIn className="w-3.5 h-3.5 text-primary" />
-          <span>Hover to inspect silk weave</span>
+          <span>Hover to inspect weave</span>
         </div>
       </div>
 

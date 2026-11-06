@@ -90,7 +90,7 @@ export default function SpecificationsAccordion({ product }: SpecificationsAccor
               • Generous square silhouette: <strong className="text-stone-900">145 cm × 145 cm</strong> (approx. 57&quot; × 57&quot;).
             </p>
             <p>
-              • Woven and finished in historical silk workshops in Bursa, Turkey.
+              • Woven and finished in historical workshops in Bursa, Turkey.
             </p>
             <p>
               • Detailed hand-rolled hem stitched by experienced artisans.

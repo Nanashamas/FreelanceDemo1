@@ -206,8 +206,8 @@ export default function CheckoutPage() {
         slug: item.product.slug,
         name: item.product.name,
         price: Number(item.product.price),
-        dimensions: item.product.dimensions || '145 cm',
-        composition: item.product.composition || 'Pure Silk 100%',
+        dimensions: item.product.dimensions || '',
+        composition: item.product.composition || 'Pure 100%',
         origin: item.product.origin || 'Made in Turkey',
         images: {
           flat: item.product.images?.flat || '',
@@ -497,8 +497,8 @@ export default function CheckoutPage() {
                   {items.length === 0 ? (
                     <div className="py-8 text-center text-xs text-stone-400">
                       No items currently in your bag.{' '}
-                      <Link href="/#our-scarves" className="text-primary underline">
-                        Browse scarves
+                      <Link href="/#our-shoes" className="text-primary underline">
+                        Browse shoes
                       </Link>
                     </div>
                   ) : (
@@ -528,7 +528,7 @@ export default function CheckoutPage() {
                               {item.product.name}
                             </h4>
                             <p className="text-[11px] text-stone-500 truncate">
-                              {item.selectedVariant.nameEn} Alsirat Foulard
+                              {item.selectedVariant.nameEn} Shoes Shop
                             </p>
                             <p className="text-[11px] text-stone-400 font-mono">
                               {item.quantity} × ${item.product.price.toFixed(2)}

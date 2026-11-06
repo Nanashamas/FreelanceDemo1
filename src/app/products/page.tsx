@@ -41,8 +41,8 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
   }
 
   let displayedProducts = allProducts;
-  let pageTitle = 'OUR SIGNATURE SCARVES';
-  let pageSubtitle = 'Explore our full artisanal collection of handcrafted Turkish silk foulards';
+  let pageTitle = 'OUR SIGNATURE SHOES';
+  let pageSubtitle = 'Explore our full artisanal collection of handcrafted Turkish shoes';
 
   if (filter === 'new-arrivals') {
     displayedProducts = allProducts.filter((p: any) =>
@@ -92,7 +92,7 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
         {/* شبكة بـ 3 أعمدة كبيرة وفخمة على اللابتوب (و2 على الموبايل) */}
         {displayedProducts.length === 0 ? (
           <div className="text-center py-24 text-stone-400 font-light">
-            No scarves found matching this selection.
+            No shoes found matching this selection.
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-x-8 gap-y-14">

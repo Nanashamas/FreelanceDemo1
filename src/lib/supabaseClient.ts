@@ -1,4 +1,4 @@
-﻿import { createClient } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
 import { Product } from '@/types/product';
 import { PRODUCTS } from '@/data/products';
 
@@ -75,9 +75,14 @@ export function mapSupabaseRowToProduct(row: any): Product {
         ? Boolean(row.in_stock)
         : currentInventory > 0;
 
-  // Resolve product title
-  const productName = row.title || row.name || 'Alsirat Silk Scarf';
+  // 1. عنوان المنتج: إزالة "Shoes Shop Shoe"
+  const productName = row.title || row.name || 'Footwear';
   const productNameAr = row.title_ar || row.name_ar || undefined;
+
+  // 2. معالجة الـ Slug لمنع ظهور /products/undefined
+  const resolvedSlug = (row.slug && String(row.slug).trim() !== '') 
+    ? String(row.slug).trim() 
+    : String(row.id);
 
   // Parse variants safely
   let variants: any[] = [];
@@ -94,17 +99,17 @@ export function mapSupabaseRowToProduct(row: any): Product {
   if (!Array.isArray(variants) || variants.length === 0) {
     variants = [
       {
-        id: `${row.slug}-std`,
+        id: `${resolvedSlug}-std`,
         nameEn: 'Standard Edition',
         nameAr: productNameAr || 'النسخة القياسية',
-        colorCode: '#a29376',
+        colorCode: '#1A1A1A',
         stock: currentInventory,
         image: flatImg,
       },
     ];
   }
 
-  // Parse care instructions
+  // 3. تعليمات العناية: إزالة نصوص الحرير القديمة
   let careInstructions: string[] = [];
   if (typeof row.care_instructions === 'string') {
     try {
@@ -116,24 +121,15 @@ export function mapSupabaseRowToProduct(row: any): Product {
     careInstructions = row.care_instructions;
   }
 
-  if (careInstructions.length === 0) {
-    careInstructions = [
-      '100% Pure Mulberry Silk',
-      'Hand-rolled hem',
-      'Dry clean or delicate cold hand wash with silk detergent',
-    ];
-  }
-
-  const composition = row.fabric || row.composition || '100% Silk Twill';
-  const dimensions = row.dimensions || '145 cm';
-  const origin = row.origin || 'Made in Turkey';
-  const description =
-    row.description ||
-    `${dimensions} ${composition}, ${origin}. Hand-rolled hem silk foulard with elegant drape and luxurious finish.`;
+  // 4. إزالة Made in Turkey والنصوص المركبة القديمة
+  const composition = row.fabric || row.composition || '';
+  const dimensions = row.dimensions || '';
+  const origin = row.origin || '';
+  const description = row.description || '';
 
   return {
-    id: String(row.id), // Genuine Supabase UUID
-    slug: row.slug,
+    id: String(row.id),
+    slug: resolvedSlug,
     name: productName,
     nameAr: productNameAr,
     price: Number(row.price || 0),
@@ -185,28 +181,40 @@ export async function getProducts(): Promise<Product[]> {
   }
 }
 
-// Fetch single product by slug
+// Fetch single product by slug or id
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   if (!isSupabaseConfigured) {
-    return PRODUCTS.find((p) => p.slug === slug) || null;
+    return PRODUCTS.find((p) => p.slug === slug || p.id === slug) || null;
   }
 
   try {
-    const { data, error } = await supabase
+    // 1. البحث عبر الـ slug أولاً
+    let { data, error } = await supabase
       .from('products')
       .select('*')
       .eq('slug', slug)
-      .single();
+      .maybeSingle();
+
+    // 2. إذا لم يعثر عليه بالـ slug، ابحث عبر الـ id (UUID)
+    if (!data && !error) {
+      const idLookup = await supabase
+        .from('products')
+        .select('*')
+        .eq('id', slug)
+        .maybeSingle();
+      data = idLookup.data;
+      error = idLookup.error;
+    }
 
     if (error || !data) {
-      const fallback = PRODUCTS.find((p) => p.slug === slug);
+      const fallback = PRODUCTS.find((p) => p.slug === slug || p.id === slug);
       return fallback || null;
     }
 
     return mapSupabaseRowToProduct(data);
   } catch (err) {
     console.error(`Error fetching product [${slug}] from Supabase:`, err);
-    return PRODUCTS.find((p) => p.slug === slug) || null;
+    return PRODUCTS.find((p) => p.slug === slug || p.id === slug) || null;
   }
 }
 

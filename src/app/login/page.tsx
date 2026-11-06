@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import DeliveryTicker from '@/components/layout/DeliveryTicker';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -7,8 +7,8 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import WishlistDrawer from '@/components/wishlist/WishlistDrawer';
 
 export const metadata = {
-  title: 'Log in | Alsirat Foulard',
-  description: 'Log in with your WhatsApp mobile number or email to manage your Alsirat Foulard orders and wishlist.',
+  title: 'Log in | Shoes Shop',
+  description: 'Log in with your WhatsApp mobile number or email to manage your Shoes Shop orders and wishlist.',
 };
 
 export default function LoginPage() {

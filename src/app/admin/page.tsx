@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -33,9 +33,9 @@ export default function AdminPage() {
   const [slug, setSlug] = useState('');
   const [price, setPrice] = useState('55.00');
   const [originalPrice, setOriginalPrice] = useState('75.00');
-  const [dimensions, setDimensions] = useState('145 cm');
+  const [dimensions, setDimensions] = useState('');
   const [origin, setOrigin] = useState('Made in Turkey');
-  const [composition, setComposition] = useState('Pure Silk 100%');
+  const [composition, setComposition] = useState('Pure 100%');
   const [description, setDescription] = useState('');
   const [descriptionAr, setDescriptionAr] = useState('');
   const [inventory, setInventory] = useState('15');
@@ -77,9 +77,9 @@ export default function AdminPage() {
             nameAr: d.name_ar,
             price: Number(d.price),
             originalPrice: d.original_price ? Number(d.original_price) : undefined,
-            dimensions: d.dimensions || '145 cm',
+            dimensions: d.dimensions || '',
             origin: d.origin || 'Made in Turkey',
-            composition: d.composition || 'Pure Silk 100%',
+            composition: d.composition || 'Pure 100%',
             description: d.description || '',
             inStock: d.in_stock ?? true,
             inventory: Number(d.inventory ?? 10),
@@ -162,7 +162,7 @@ export default function AdminPage() {
       dimensions,
       origin,
       composition,
-      description: description.trim() || 'Exquisite 100% Turkish Bursa silk foulard with hand-rolled hems.',
+      description: description.trim() || 'Exquisite 100% Turkish Bursa shoe with hand-rolled hems.',
       description_ar: descriptionAr.trim() || null,
       in_stock: parseInt(inventory, 10) > 0,
       inventory: parseInt(inventory, 10) || 10,
@@ -181,9 +181,9 @@ export default function AdminPage() {
         },
       ],
       care_instructions: [
-        '100% Pure Mulberry Silk',
+        '100% Pure Mulberry',
         'Hand-rolled hem',
-        'Dry clean or delicate cold hand wash with silk detergent',
+        'Dry clean or delicate cold hand wash with detergent',
       ],
       category,
       featured,
@@ -248,10 +248,10 @@ export default function AdminPage() {
                 <span>Boutique Catalog Manager</span>
               </div>
               <h1 className="text-3xl font-bold font-serif text-stone-900 mt-1">
-                Alsirat Foulard Admin
+                Shoes Shop Admin
               </h1>
               <p className="text-xs text-stone-500 mt-1">
-                Upload silk foulard collections, update live inventory, and manage product listings.
+                Upload shoe collections, update live inventory, and manage product listings.
               </p>
             </div>
 
@@ -313,10 +313,10 @@ export default function AdminPage() {
               <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-sm border border-[#E5E7EB] shadow-sm">
                 <h2 className="text-xl font-bold font-serif text-stone-900 mb-1 flex items-center gap-2">
                   <PlusCircle className="w-5 h-5 text-primary" />
-                  <span>Add New Silk Foulard</span>
+                  <span>Add New Shoe</span>
                 </h2>
                 <p className="text-xs text-stone-500 mb-6">
-                  Fill in the details to immediately publish a new scarf to the website.
+                  Fill in the details to immediately publish a new shoe to the website.
                 </p>
 
                 {statusMessage && (
@@ -351,7 +351,7 @@ export default function AdminPage() {
                             setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
                           }
                         }}
-                        placeholder="e.g. Royal Ottoman Silk"
+                        placeholder="e.g. Royal Ottoman"
                         className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                         required
                       />
@@ -473,7 +473,7 @@ export default function AdminPage() {
                       rows={3}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Hand-woven Bursa mulberry silk with double-sided luminous luster."
+                      placeholder="Hand-woven Bursa mulberry with double-sided luminous luster."
                       className="w-full px-3 py-2 text-xs border border-[#E5E7EB] rounded focus:outline-none focus:border-primary"
                     />
                   </div>

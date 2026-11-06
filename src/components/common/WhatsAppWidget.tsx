@@ -25,16 +25,16 @@ const PRESET_OPTIONS: WhatsAppOption[] = [
   {
     id: 'styling',
     title: 'Styling & Fabric Advice',
-    subtitle: 'Ask about dimensions, colors, or silk fabric',
+    subtitle: 'Ask about dimensions, colors, or fabric',
     icon: Sparkles,
-    message: 'Hello Alsirat team! I would like some advice on choosing a silk foulard from your collection.',
+    message: 'Hello Shoes Shop team! I would like some advice on choosing a shoe from your collection.',
   },
   {
     id: 'gifting',
     title: 'Luxury Gift Packaging',
     subtitle: 'Order as a gift with boutique packaging',
     icon: Gift,
-    message: 'Hello! I am looking to order a foulard as a gift. What gift packaging options do you provide?',
+    message: 'Hello! I am looking to order a shoe as a gift. What gift packaging options do you provide?',
   },
   {
     id: 'shipping',
@@ -48,7 +48,7 @@ const PRESET_OPTIONS: WhatsAppOption[] = [
     title: 'General Inquiry',
     subtitle: 'Speak directly with our concierge',
     icon: MessageSquare,
-    message: 'Hello Alsirat Foulard, I have a question regarding your store.',
+    message: 'Hello Shoes Shop, I have a question regarding your store.',
   },
 ];
 
@@ -96,7 +96,7 @@ export default function WhatsAppWidget() {
                 <WhatsAppIcon className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h3 className="font-serif text-sm font-semibold tracking-wide">Alsirat Concierge</h3>
+                <h3 className="font-serif text-sm font-semibold tracking-wide">Shoes Shop Concierge</h3>
                 {/* <p className="text-[11px] text-stone-200 flex items-center gap-1.5 mt-0.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Typically replies within minutes
@@ -144,7 +144,7 @@ export default function WhatsAppWidget() {
           <div className="p-2.5 bg-stone-50 border-t border-stone-100 text-center">
             <button
               type="button"
-              onClick={() => handleSelectOption('Hello Alsirat Foulard team!')}
+              onClick={() => handleSelectOption('Hello Shoes Shop team!')}
               className="text-[11px] font-semibold text-[#a29376] hover:text-[#88795c] hover:underline"
             >
               Or open blank chat directly →

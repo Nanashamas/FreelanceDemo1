@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -97,7 +97,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         >
           <Image
             src={product.images?.flat || (product as any).image_flat || '/images/products/placeholder.jpg'}
-            alt={`${product.name} pure silk scarf flat-lay`}
+            alt={`${product.name} pure shoe flat-lay`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={priority}
@@ -116,7 +116,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           >
             <Image
               src={product.images.model || (product as any).image_model}
-              alt={`${product.name} pure silk scarf model drape`}
+              alt={`${product.name} pure shoe model drape`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
@@ -205,16 +205,16 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           </h3>
         </Link>
 
-        {/* Sub-specifications */}
+        {/* Sub-specifications
         <p className="text-[11px] md:text-xs text-stone-500 mt-1 space-x-1 font-light">
-          <span>{product.dimensions || '145 × 145 cm'}</span>
+          <span>{product.dimensions }</span>
         </p>
         <p className="text-[11px] md:text-xs text-stone-500 font-light">
-          <span>{product.origin || 'Made in Turkey'}</span>
+          <span>{product.origin }</span>
         </p>
         <p className="text-[11px] md:text-xs text-stone-500 font-light">
-          <span>{product.composition || '100% Pure Silk'}</span>
-        </p>
+          <span>{product.composition }</span>
+        </p> */}
 
         {/* Price */}
         <p className="text-sm md:text-base font-semibold text-[#1A1A1A] mt-1.5">

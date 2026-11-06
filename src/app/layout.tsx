@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import WhatsAppWidget from '@/components/common/WhatsAppWidget';
@@ -19,21 +19,21 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://alsiratfoulard.com'),
-  title: "Alsirat Foulard | Luxury 100% Pure Silk Scarves",
+  title: "Shoes Shop | Luxury 100% Pure Shoes",
   description:
-    "Stories Woven in Silk. Discover high-performance luxury silk foulards and scarves, crafted with artisanal Turkish silk and classic beauty in every detail.",
+    "Stories Woven in. Discover high-performance luxury shoes and shoes, crafted with artisanal Turkish and classic beauty in every detail.",
   keywords: [
-    "silk foulard",
-    "silk scarves",
-    "pure silk",
-    "luxury scarves",
-    "Alsirat Foulard",
+    "shoe",
+    "shoes",
+    "pure",
+    "luxury shoes",
+    "Shoes Shop",
     "made in turkey",
   ],
   openGraph: {
-    title: "Alsirat Foulard | Luxury 100% Pure Silk Scarves",
+    title: "Shoes Shop | Luxury 100% Pure Shoes",
     description:
-      "Stories Woven in Silk. Discover high-performance luxury silk foulards and scarves.",
+      "Stories Woven in. Discover high-performance luxury shoes and shoes.",
     type: "website",
   },
 };

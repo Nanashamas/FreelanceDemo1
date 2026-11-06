@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -128,14 +128,14 @@ export default function Header() {
               <Link href="/" className="group flex flex-col items-start select-none">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-full border border-primary flex items-center justify-center text-primary font-serif font-bold text-base leading-none group-hover:bg-primary group-hover:text-[#fefefb] transition-all">
-                    L
+                    S
                   </div>
                   <span className="font-serif tracking-[0.22em] text-2xl md:text-3xl font-light text-[#1A1A1A] group-hover:text-primary transition-colors">
-                    Al SIRAT
+                    Shoes Shop
                   </span>
                 </div>
                 {/* <span className="text-[10px] md:text-[11px] text-stone-500 tracking-[0.25em] uppercase font-sans pl-9 -mt-1 group-hover:text-primary transition-colors">
-                  Stories Woven in Silk.
+                  Stories Woven in.
                 </span> */}
               </Link>
             </div>
@@ -166,7 +166,7 @@ export default function Header() {
                   {searchResults.length > 0 ? (
                     <div className="divide-y divide-stone-100">
                       <div className="px-4 py-2 bg-[#FAF8F8] text-[11px] font-semibold text-stone-500 uppercase tracking-wider flex justify-between">
-                        <span>Matching Silk Foulards</span>
+                        <span>Matching Shoes</span>
                         <span>{searchResults.length} results</span>
                       </div>
                       {searchResults.map((product) => (
@@ -204,7 +204,7 @@ export default function Header() {
                     </div>
                   ) : (
                     <div className="p-6 text-center text-sm text-stone-500">
-                      No foulards matching &ldquo;{searchQuery}&rdquo;. Try &ldquo;Phoenix&rdquo; or &ldquo;Jouri&rdquo;.
+                      No shoes matching &ldquo;{searchQuery}&rdquo;. Try &ldquo;Phoenix&rdquo; or &ldquo;Jouri&rdquo;.
                     </div>
                   )}
                 </div>
@@ -277,7 +277,7 @@ export default function Header() {
                 onClick={openWishlist}
                 className="relative p-2 text-stone-700 hover:text-primary transition-colors group cursor-pointer"
                 aria-label="Wishlist"
-                title="View Saved Scarves"
+                title="View Saved Shoes"
               >
                 <Heart className="w-5 h-5 stroke-[1.8]" />
                 <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-primary text-[#fefefb] text-[10px] font-bold flex items-center justify-center leading-none">
@@ -320,7 +320,7 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Navigation Bar: HOME, OUR SCARVES, ABOUT  */}
+        {/* Navigation Bar: HOME, OUR SHOES, ABOUT  */}
         <nav className="border-t border-[#EAE6DF]/60 bg-white/70">
           <div className="max-w-7xl mx-auto px-4">
             <ul className="flex items-center justify-center gap-8 md:gap-14 py-3 text-xs md:text-sm font-medium tracking-[0.15em] text-[#222222]">
@@ -334,10 +334,10 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/#our-scarves"
+                  href="/#our-shoes"
                   className="relative py-1 hover:text-primary transition-colors after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-[2px] after:bg-primary after:transition-all after:duration-300"
                 >
-                  OUR SCARVES
+                  OUR SHOES
                 </Link>
               </li>
               <li>

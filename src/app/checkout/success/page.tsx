@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
 import Image from 'next/image';
@@ -66,18 +66,18 @@ function CheckoutSuccessContent() {
   // 1. تجهيز نص المنتجات بدون نجوم
   const itemsWhatsAppText = items.length > 0
     ? items.map((item) => {
-        const name = item.product?.name || item.name || 'Alsirat Foulard';
+        const name = item.product?.name || item.name || 'Shoes Shop';
         const variant = item.selectedVariant?.nameEn || item.selectedVariant?.nameAr || item.color || '';
         const qty = item.quantity || 1;
         const price = Number(item.product?.price || item.price || 0);
         const itemTotal = (price * qty).toFixed(2);
         return `   • ${name}\n     ${variant ? `Edition: ${variant} | ` : ''}Qty: ${qty} × $${price.toFixed(2)} = $${itemTotal}`;
       }).join('\n\n')
-    : '   • 1x Alsirat Foulard Piece';
+    : '   • 1x Shoes Shop Piece';
 
   // 2. صياغة الرسالة الكاملة بدون أي نجوم (*)
   const whatsAppMessage = 
-`✦ ALSIRAT FOULARD — NEW ORDER ✦
+`✦ SHOES SHOP — NEW ORDER ✦
 Order Ref: #${orderNumber}
 ─────────────────────────
 
@@ -101,7 +101,7 @@ ${Number(discountAmount) > 0 ? `• Discount (${orderData?.discount_code || 'PRO
 
 Payment Method: Cash on Delivery
 ─────────────────────────
-Sent directly via Alsirat Online Store`;
+Sent directly via Shoes Shop Online Store`;
 
   const encodedWhatsAppUrl = `https://wa.me/${MERCHANT_PHONE}?text=${encodeURIComponent(whatsAppMessage)}`;
 
@@ -118,7 +118,7 @@ Sent directly via Alsirat Online Store`;
       </span>
 
       <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight mt-1 mb-2 font-serif">
-        Your Scarf Order is Ready
+        Your Shoe Order is Ready
       </h1>
 
       <p className="text-xs text-stone-500 max-w-md mx-auto mb-6">
@@ -217,7 +217,7 @@ Sent directly via Alsirat Online Store`;
           <div className="bg-white border border-stone-200/70 rounded-xs divide-y divide-stone-100 p-2.5 text-[11px]">
             {items.length > 0 ? (
               items.map((item, idx) => {
-                const name = item.product?.name || item.name || 'Alsirat Foulard';
+                const name = item.product?.name || item.name || 'Shoes Shop';
                 const variant = item.selectedVariant?.nameEn || item.selectedVariant?.nameAr || '';
                 const qty = item.quantity || 1;
                 const unitPrice = Number(item.product?.price || item.price || 0);
@@ -237,14 +237,14 @@ Sent directly via Alsirat Online Store`;
                         </div>
                       ) : (
                         <div className="w-10 h-10 rounded-xs bg-stone-100 flex items-center justify-center shrink-0 text-[10px] text-stone-400">
-                          Silk
+                        Shoes
                         </div>
                       )}
 
                       <div className="min-w-0">
                         <span className="font-semibold text-stone-900 block truncate">{name}</span>
                         <span className="text-stone-500 text-[10px] block truncate">
-                          {variant ? `${variant} Alsirat Foulard • ` : ''}Qty: {qty} × ${unitPrice.toFixed(2)}
+                          {variant ? `${variant} Shoes Shop • ` : ''}Qty: {qty} × ${unitPrice.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -405,7 +405,7 @@ export default function CheckoutSuccessPage() {
 //       </span>
 
 //       <h1 className="text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight mt-1 mb-2 font-serif">
-//         Your Scarf Order is Confirmed
+//         Your Shoe Order is Confirmed
 //       </h1>
 
 //       <p className="text-sm text-stone-500 max-w-md mx-auto mb-6">

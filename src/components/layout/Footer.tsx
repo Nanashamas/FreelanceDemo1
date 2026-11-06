@@ -102,9 +102,9 @@ export default function Footer({ instagramData: propData }: FooterProps) {
   const clientUrl = data.url || 'https://instagram.com';
 
   const defaultInstagramImages: InstagramItem[] = [
-    { id: 1, img: '/images/social/insta-1.webp', link: clientUrl, alt: 'Silk foulard 1' },
-    { id: 2, img: '/images/social/insta-2.webp', link: clientUrl, alt: 'Silk foulard 2' },
-    { id: 3, img: '/images/social/insta-3.webp', link: clientUrl, alt: 'Silk foulard 3' },
+    { id: 1, img: '/images/social/insta-1.webp', link: clientUrl, alt: 'shoe 1' },
+    { id: 2, img: '/images/social/insta-2.webp', link: clientUrl, alt: 'shoe 2' },
+    { id: 3, img: '/images/social/insta-3.webp', link: clientUrl, alt: 'shoe 3' },
   ];
 
   const activePosts = data.posts && data.posts.length > 0 ? data.posts : defaultInstagramImages;
@@ -184,7 +184,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
             Frequently Asked Questions
           </h2>
           {/* <p className="text-xs md:text-sm text-stone-500 mt-2">
-            Everything you need to know about our Turkish silk foulards, care routines, and express shipping.
+            Everything you need to know about our Turkish shoes, care routines, and express shipping.
           </p> */}
         </div>
 
@@ -222,7 +222,7 @@ export default function Footer({ instagramData: propData }: FooterProps) {
             FOLLOW US
           </p>
           <h3 className="font-serif text-3xl md:text-4xl text-white font-light tracking-wide mb-8">
-            Alsirat Foulard
+            Shoes Shop
           </h3>
 
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
@@ -266,8 +266,8 @@ export default function Footer({ instagramData: propData }: FooterProps) {
           </div>
 
           <div className="max-w-xl mx-auto text-xs text-white/70 border-t border-white/15 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p>&copy; 2026 Alsirat Foulard. All rights reserved.</p>
-            <p className="italic">Stories Woven in Silk. Bursa & Beirut.</p>
+            <p>&copy; 2026 Shoes Shop. All rights reserved.</p>
+            <p className="italic">Stories Woven in. Bursa & Beirut.</p>
           </div>
         </div>
       </section>
@@ -275,12 +275,12 @@ export default function Footer({ instagramData: propData }: FooterProps) {
       {/* WhatsApp Button */}
       {/* {STORE_FEATURES.enableWhatsAppButton && (
       <a
-        href="https://wa.me/96171054537?text=Hello%20Alsirat%20Foulard%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20silk%20scarf."
+        href="https://wa.me/96171054537?text=Hello%20Shoes Shop%20Shoe%2C%20I%20would%20like%20to%20inquire%20about%20ordering%20a%20shoe."
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:bg-[#20ba5a] hover:scale-110 active:scale-95 transition-all duration-300 group"
         aria-label="Chat on WhatsApp"
-        title="Chat with Alsirat Boutique Concierge"
+        title="Chat with Shoes Shop Boutique Concierge"
       >
         <WhatsAppIcon className="w-7 h-7 fill-current" />
         <span className="absolute right-full mr-3 px-3 py-1.5 bg-[#1A1A1A] text-[#fefefb] text-xs rounded-md shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">

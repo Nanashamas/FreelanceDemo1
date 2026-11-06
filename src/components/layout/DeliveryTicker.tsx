@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import { SHIPPING_ZONES } from '@/data/products';
@@ -10,7 +10,7 @@ export default function DeliveryTicker() {
     { text: 'USA Shipping — $30 Express DHL', icon: Globe, code: 'US' },
     { text: 'Iraq Delivery — $15 Direct Courier', icon: Truck, code: 'IQ' },
     { text: 'Free Delivery Across Lebanon on Orders Over $150', icon: Sparkles, code: 'OFFER' },
-    { text: '100% Guaranteed Pure Mulberry Silk Twill', icon: ShieldCheck, code: 'LUXE' },
+    { text: '100% Guaranteed Pure Mulberry Twill', icon: ShieldCheck, code: 'LUXE' },
   ];
 
   return (
