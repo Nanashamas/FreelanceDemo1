@@ -76,7 +76,7 @@ export function mapSupabaseRowToProduct(row: any): Product {
         : currentInventory > 0;
 
   // 1. عنوان المنتج: إزالة "Shoes Shop Shoe"
-  const productName = row.title || row.name || 'Footwear';
+  const productName = row.title || row.name;
   const productNameAr = row.title_ar || row.name_ar || undefined;
 
   // 2. معالجة الـ Slug لمنع ظهور /products/undefined

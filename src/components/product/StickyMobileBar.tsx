@@ -27,9 +27,9 @@ export default function StickyMobileBar({
           <div className="relative w-11 h-11 rounded bg-stone-50 border border-stone-200 overflow-hidden shrink-0">
             <Image
               src={product.images.flat}
-              alt={product.name}
+              alt={product.name || 'Product image'}
               fill
-              className="object-contain p-0.5"
+              className="object-cover"
             />
           </div>
           <div className="min-w-0">

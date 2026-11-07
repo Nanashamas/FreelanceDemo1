@@ -200,9 +200,9 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
       {/* Meta Details */}
       <div className="pt-3.5 pb-2 flex flex-col items-center">
         <Link href={`/products/${product.slug}`} className="group-hover:text-primary transition-colors">
-          <h3 className="font-sans font-bold text-sm md:text-base text-[#1A1A1A] tracking-tight">
+          {/* <h3 className="font-sans font-bold text-sm md:text-base text-[#1A1A1A] tracking-tight">
             {product.name}
-          </h3>
+          </h3> */}
         </Link>
 
         {/* Sub-specifications
