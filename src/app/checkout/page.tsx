@@ -511,10 +511,10 @@ export default function CheckoutPage() {
                           {/* Square Thumbnail with Quantity Badge at Top-Right */}
                           <div className="relative w-14 h-14 rounded-xs bg-[#FAF9F8] border border-[#E5E7EB] shrink-0 overflow-visible">
                             <Image
-                              src={item.product.images.flat}
-                              alt={item.product.name}
+                              src={item.product.images?.flat || '/images/hero/hero-banner.webp'}
+                              alt={item.product.name || 'Ordered product'}
                               fill
-                              className="object-contain p-1"
+                              className="object-cover"
                             />
                             {/* Quantity badge top-right */}
                             <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#6E3D52] text-white text-[10px] font-bold flex items-center justify-center shadow-xs">

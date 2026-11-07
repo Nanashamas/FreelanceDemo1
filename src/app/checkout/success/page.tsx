@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
 import Image from 'next/image';
@@ -25,7 +25,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 
-const MERCHANT_PHONE = '96170536361'; // رقم واتساب المتجر الرسمي
+const MERCHANT_PHONE = '96171054537'; // رقم واتساب المتجر الرسمي
 
 function CheckoutSuccessContent() {
   const searchParams = useSearchParams();

@@ -14,7 +14,6 @@ import { Product } from '@/types/product';
 import { STORE_FEATURES } from '@/config/features';
 import { ArrowRight } from 'lucide-react';
 
-// إجبار Next.js على جلب البيانات الحية دائماً ومنع تخزين كاش قديم
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
@@ -22,15 +21,14 @@ export default async function HomePage() {
   let productsList: Product[] = [];
   let heroSettings = {
     image_url: '/images/hero/hero-banner.webp',
-    tag: 'Made in Turkey  ',
-    title: 'Pure Heritage',
-    subtitle: 'Haute Élégançe',
-    description: 'Discover timeless artistry and handcrafted Bursa shoes.',
+    tag: 'Quiet Luxury',
+    title: 'Pure Elegance',
+    subtitle: 'Signature Footwear',
+    description: 'Discover understated elegance and handcrafted luxury footwear.',
     button_text: 'SHOP NOW',
     button_link: '#our-shoes',
   };
 
-  // إعدادات الإنستغرام الافتراضية
   let instagramData: {
     handle: string;
     url: string;
@@ -42,8 +40,8 @@ export default async function HomePage() {
       alt?: string;
     }>;
   } = {
-    handle: '@rosalie.foulard.lb',
-    url: 'https://instagram.com/rosalie.foulard.lb',
+    handle: '@shoesshop.lb',
+    url: 'https://instagram.com',
     posts: [],
   };
 
@@ -65,7 +63,7 @@ export default async function HomePage() {
           heroSettings = { ...heroSettings, ...parsedHero };
         }
 
-        // 2. جلب إعدادات الإنستغرام بمرونة وأمان كامل
+        // 2. جلب إعدادات الإنستغرام
         const igRecord = settingsData.find((s) => s.key === 'instagram_posts')?.value;
         if (igRecord) {
           let parsedIg = igRecord;
@@ -106,10 +104,8 @@ export default async function HomePage() {
     productsList = PRODUCTS;
   }
 
-  // جميع المنتجات لقسم OUR SHOES
   const ourShoes = productsList;
 
-  // فلاتر الأقسام الصارمة
   const newArrivals = productsList.filter(
     (p: any) => Boolean(p.is_new_arrival ?? p.newArrival ?? p.new_arrival)
   );
@@ -124,8 +120,8 @@ export default async function HomePage() {
       <Header />
 
       <main className="flex-1 bg-white">
-        {/* 1. Hero Editorial Banner */}
-        <section className="relative w-full min-h-[520px] md:min-h-[640px] lg:min-h-[720px] bg-white overflow-hidden flex items-center border-b border-stone-100">
+        {/* 1. Hero Banner */}
+        <section className="relative w-full min-h-[500px] md:min-h-[640px] lg:min-h-[720px] bg-white overflow-hidden flex items-center border-b border-stone-100">
           <div className="absolute inset-0 z-0">
             <Image
               src={heroSettings.image_url}
@@ -134,7 +130,7 @@ export default async function HomePage() {
               priority
               className="object-cover object-center lg:object-[center_35%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent lg:from-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/25 to-transparent" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex items-end">
@@ -152,10 +148,10 @@ export default async function HomePage() {
                 {heroSettings.description}
               </p>
 
-              <div className="pt-3 flex flex-wrap items-center gap-4">
+              <div className="pt-3">
                 <a
                   href={heroSettings.button_link}
-                  className="px-9 py-3.5 rounded-none bg-primary hover:bg-[#88795c] active:bg-[#4D0026] text-[#fefefb] text-xs font-semibold tracking-[0.25em] uppercase transition-all shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-95"
+                  className="inline-block px-8 py-3.5 bg-primary hover:bg-[#88795c] active:bg-[#4D0026] text-white text-xs font-semibold tracking-[0.25em] uppercase transition-all shadow-md hover:scale-[1.02]"
                 >
                   {heroSettings.button_text}
                 </a>
@@ -164,33 +160,29 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 2. Section: "OUR SHOES" */}
-        <section id="our-shoes" className="py-16 md:py-20 overflow-hidden">
+        {/* 2. Section: OUR SHOES */}
+        <section id="our-shoes" className="py-12 md:py-16 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-8">
-              <div>
-                {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-primary uppercase block mb-1">
-                  SIGNATURE COLLECTION
-                </span> */}
-                <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
-                  OUR SHOES
-                </h2>
-              </div>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="font-serif text-2xl md:text-3xl font-light text-stone-900 tracking-wider uppercase">
+                OUR SHOES
+              </h2>
               <Link
                 href="/products"
-                className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
+                className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase"
               >
                 <span>SEE ALL</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+            {/* عرض مدمج: كرتان متناسقتان على الموبايل و 4 على الشاشات الكبيرة */}
+            <div className="flex overflow-x-auto pb-4 gap-3 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
               {ourShoes.map((product, idx) => (
                 <div
                   key={product.id}
-                  className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
-                    idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
+                  className={`min-w-[44vw] max-w-[46vw] sm:min-w-[220px] snap-start shrink-0 ${
+                    idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:max-w-none md:shrink'
                   }`}
                 >
                   <ProductCard product={product} priority={idx < 4} />
@@ -200,34 +192,29 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. Section: "NEW ARRIVALS" (Seamless canvas with subtle luxury divider) */}
+        {/* 3. Section: NEW ARRIVALS */}
         {newArrivals.length > 0 && (
-          <section id="new-arrivals" className="py-16 md:py-20 bg-white border-t border-stone-100 overflow-hidden">
+          <section id="new-arrivals" className="py-12 md:py-16 bg-white border-t border-stone-100 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-accent uppercase block mb-1">
-                    FRESH OFF THE LOOM
-                  </span> */}
-                  <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
-                    NEW ARRIVALS
-                  </h2>
-                </div>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="font-serif text-2xl md:text-3xl font-light text-stone-900 tracking-wider uppercase">
+                  NEW ARRIVALS
+                </h2>
                 <Link
                   href="/products?filter=new-arrivals"
-                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
+                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase"
                 >
                   <span>SEE ALL</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
-              <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+              <div className="flex overflow-x-auto pb-4 gap-3 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
                 {newArrivals.map((product, idx) => (
                   <div
                     key={product.id}
-                    className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
-                      idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
+                    className={`min-w-[44vw] max-w-[46vw] sm:min-w-[220px] snap-start shrink-0 ${
+                      idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:max-w-none md:shrink'
                     }`}
                   >
                     <ProductCard product={product} />
@@ -238,34 +225,29 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* 4. Section: "HOT SALES" (Seamless canvas with subtle luxury divider) */}
+        {/* 4. Section: HOT SALES */}
         {hotSales.length > 0 && (
-          <section id="hot-sales" className="py-16 md:py-20 bg-white border-t border-stone-100 overflow-hidden">
+          <section id="hot-sales" className="py-12 md:py-16 bg-white border-t border-stone-100 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  {/* <span className="text-[11px] font-semibold tracking-[0.25em] text-primary uppercase block mb-1">
-                    CLIENT FAVORITES
-                  </span> */}
-                  <h2 className="font-serif text-2xl md:text-4xl font-light text-dark tracking-wider uppercase">
-                    HOT SALES
-                  </h2>
-                </div>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="font-serif text-2xl md:text-3xl font-light text-stone-900 tracking-wider uppercase">
+                  HOT SALES
+                </h2>
                 <Link
                   href="/products?filter=hot-sales"
-                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase shrink-0"
+                  className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-stone-700 hover:text-primary transition-colors uppercase"
                 >
                   <span>SEE ALL</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
-              <div className="flex overflow-x-auto pb-4 gap-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
+              <div className="flex overflow-x-auto pb-4 gap-3 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
                 {hotSales.map((product, idx) => (
                   <div
                     key={`hot-${product.id}`}
-                    className={`min-w-[70vw] sm:min-w-[45vw] snap-start shrink-0 ${
-                      idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:shrink'
+                    className={`min-w-[44vw] max-w-[46vw] sm:min-w-[220px] snap-start shrink-0 ${
+                      idx >= 4 ? 'md:hidden' : 'md:min-w-0 md:max-w-none md:shrink'
                     }`}
                   >
                     <ProductCard product={product} />
@@ -277,17 +259,13 @@ export default async function HomePage() {
         )}
       </main>
 
-      {/* 5. Footer with dynamic instagram settings */}
       <Footer instagramData={instagramData} />
-
       <CartDrawer />
       <WishlistDrawer />
       {STORE_FEATURES?.enableAuth && <AuthModal />}
     </>
   );
 }
-
-
 
 
 // import React from 'react';

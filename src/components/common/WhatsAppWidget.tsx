@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 
-const MERCHANT_PHONE = '96170536361';
+const MERCHANT_PHONE = '96171054537';
 
 interface WhatsAppOption {
   id: string;
