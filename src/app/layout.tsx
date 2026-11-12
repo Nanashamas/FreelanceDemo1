@@ -19,21 +19,21 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://alsiratfoulard.com'),
-  title: "Shoes Shop | Luxury 100% Pure Shoes",
+  title: "Rahik Silk | Luxury 100% Pure Scarves",
   description:
-    "Stories Woven in. Discover high-performance luxury shoes and shoes, crafted with artisanal Turkish and classic beauty in every detail.",
+    "Stories Woven in. Discover high-performance luxury scarves and scarves, crafted with artisanal Turkish and classic beauty in every detail.",
   keywords: [
-    "shoe",
-    "shoes",
+    "scarf",
+    "scarves",
     "pure",
-    "luxury shoes",
-    "Shoes Shop",
+    "luxury scarves",
+    "Rahik Silk",
     "made in turkey",
   ],
   openGraph: {
-    title: "Shoes Shop | Luxury 100% Pure Shoes",
+    title: "Rahik Silk | Luxury 100% Pure Scarves",
     description:
-      "Stories Woven in. Discover high-performance luxury shoes and shoes.",
+      "Stories Woven in. Discover high-performance luxury scarves and scarves.",
     type: "website",
   },
 };

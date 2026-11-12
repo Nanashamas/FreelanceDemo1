@@ -6,6 +6,7 @@ const rawSupabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
 // Automatically sanitize URL by stripping /rest/v1 or trailing slashes
 const supabaseUrl = rawSupabaseUrl.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
 const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
+const storeSlug = process.env.NEXT_PUBLIC_STORE_SLUG || 'shoes-demo';
 
 // Safely determine if real Supabase credentials are configured
 export const isSupabaseConfigured = Boolean(
@@ -26,6 +27,11 @@ export const supabase = createClient(clientUrl, clientKey, {
     autoRefreshToken: true,
   },
 });
+
+// Helper to safely parse boolean flags across different column names
+function parseFlag(...values: any[]): boolean {
+  return values.some((v) => v === true || v === 'true' || v === 'TRUE' || v === 1);
+}
 
 // Map Supabase snake_case row to frontend Product type (supports both schemas)
 export function mapSupabaseRowToProduct(row: any): Product {
@@ -69,20 +75,21 @@ export function mapSupabaseRowToProduct(row: any): Product {
   );
 
   const inStock =
-    row.is_in_stock !== undefined
+    row.is_in_stock !== undefined && row.is_in_stock !== null
       ? Boolean(row.is_in_stock)
-      : row.in_stock !== undefined
+      : row.in_stock !== undefined && row.in_stock !== null
         ? Boolean(row.in_stock)
         : currentInventory > 0;
 
-  // 1. عنوان المنتج: إزالة "Shoes Shop Shoe"
+  // 1. عنوان المنتج
   const productName = row.title || row.name;
   const productNameAr = row.title_ar || row.name_ar || undefined;
 
   // 2. معالجة الـ Slug لمنع ظهور /products/undefined
-  const resolvedSlug = (row.slug && String(row.slug).trim() !== '') 
-    ? String(row.slug).trim() 
-    : String(row.id);
+  const resolvedSlug =
+    row.slug && String(row.slug).trim() !== ''
+      ? String(row.slug).trim()
+      : String(row.id);
 
   // Parse variants safely
   let variants: any[] = [];
@@ -109,7 +116,7 @@ export function mapSupabaseRowToProduct(row: any): Product {
     ];
   }
 
-  // 3. تعليمات العناية: إزالة نصوص الحرير القديمة
+  // 3. تعليمات العناية
   let careInstructions: string[] = [];
   if (typeof row.care_instructions === 'string') {
     try {
@@ -121,7 +128,7 @@ export function mapSupabaseRowToProduct(row: any): Product {
     careInstructions = row.care_instructions;
   }
 
-  // 4. إزالة Made in Turkey والنصوص المركبة القديمة
+  // 4. تفاصيل القماش والأبعاد
   const composition = row.fabric || row.composition || '';
   const dimensions = row.dimensions || '';
   const origin = row.origin || '';
@@ -149,9 +156,9 @@ export function mapSupabaseRowToProduct(row: any): Product {
     variants,
     careInstructions,
     category: row.category || 'classic',
-    featured: row.is_featured !== undefined ? Boolean(row.is_featured) : Boolean(row.featured),
-    newArrival: row.is_new_arrival !== undefined ? Boolean(row.is_new_arrival) : Boolean(row.new_arrival),
-    hotSale: row.is_hot_sale !== undefined ? Boolean(row.is_hot_sale) : Boolean(row.hot_sale),
+    featured: parseFlag(row.is_featured, row.featured),
+    newArrival: parseFlag(row.is_new_arrival, row.new_arrival, row.newArrival),
+    hotSale: parseFlag(row.is_hot_sale, row.hot_sale, row.hotSale),
     rating: Number(row.rating || 4.9),
     reviewsCount: Number(row.reviews_count || 24),
   };
@@ -167,6 +174,7 @@ export async function getProducts(): Promise<Product[]> {
     const { data, error } = await supabase
       .from('products')
       .select('*')
+      .eq('store_slug', storeSlug)
       .order('created_at', { ascending: false });
 
     if (error || !data || data.length === 0) {
@@ -192,6 +200,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     let { data, error } = await supabase
       .from('products')
       .select('*')
+      .eq('store_slug', storeSlug)
       .eq('slug', slug)
       .maybeSingle();
 
@@ -200,6 +209,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
       const idLookup = await supabase
         .from('products')
         .select('*')
+        .eq('store_slug', storeSlug)
         .eq('id', slug)
         .maybeSingle();
       data = idLookup.data;

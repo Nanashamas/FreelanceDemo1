@@ -36,7 +36,7 @@ export default function WishlistDrawer() {
           <div className="flex items-center gap-2">
             <Heart className="w-5 h-5 text-primary fill-current" />
             <h2 className="font-serif text-xl text-[#1A1A1A] font-medium tracking-wide">
-              Saved Shoes
+              Saved Scarves
             </h2>
             <span className="text-xs text-stone-400 font-mono">({items.length})</span>
           </div>
@@ -61,7 +61,7 @@ export default function WishlistDrawer() {
                 Your Wishlist is Empty
               </h3>
               <p className="text-xs text-stone-500 max-w-xs leading-relaxed">
-                Save your favorite shoes by tapping the heart icon on any product card.
+                Save your favorite scarves by tapping the heart icon on any product card.
               </p>
               <button
                 onClick={closeWishlist}

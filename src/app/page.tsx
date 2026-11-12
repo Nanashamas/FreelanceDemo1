@@ -18,15 +18,17 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export default async function HomePage() {
+  const storeSlug = process.env.NEXT_PUBLIC_STORE_SLUG || 'scarves-demo';
+
   let productsList: Product[] = [];
   let heroSettings = {
     image_url: '/images/hero/hero-banner.webp',
     tag: 'Quiet Luxury',
-    title: 'Pure Elegance',
-    subtitle: 'Signature Footwear',
-    description: 'Discover understated elegance and handcrafted luxury footwear.',
+    title: 'Rahik Silk',
+    subtitle: 'Handcrafted Silk & Modal Scarves',
+    description: 'Discover timeless elegance and effortless drape crafted for everyday luxury.',
     button_text: 'SHOP NOW',
-    button_link: '#our-shoes',
+    button_link: '#our-collection',
   };
 
   let instagramData: {
@@ -40,7 +42,7 @@ export default async function HomePage() {
       alt?: string;
     }>;
   } = {
-    handle: '@shoesshop.lb',
+    handle: '@rahiksilk',
     url: 'https://instagram.com',
     posts: [],
   };
@@ -49,7 +51,8 @@ export default async function HomePage() {
     try {
       const { data: settingsData, error: settingsError } = await supabase
         .from('site_settings')
-        .select('key, value');
+        .select('key, value')
+        .eq('store_slug', storeSlug);
 
       if (settingsError) {
         console.error('Supabase settings query error:', settingsError);
@@ -93,6 +96,7 @@ export default async function HomePage() {
     const { data: products, error } = await supabase
       .from('products')
       .select('*')
+      .eq('store_slug', storeSlug)
       .order('created_at', { ascending: false });
 
     if (!error && products && products.length > 0) {
@@ -104,7 +108,7 @@ export default async function HomePage() {
     productsList = PRODUCTS;
   }
 
-  const ourShoes = productsList;
+  const ourCollection = productsList;
 
   const newArrivals = productsList.filter(
     (p: any) => Boolean(p.is_new_arrival ?? p.newArrival ?? p.new_arrival)
@@ -160,12 +164,12 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 2. Section: OUR SHOES */}
-        <section id="our-shoes" className="py-12 md:py-16 overflow-hidden">
+        {/* 2. Section: OUR SCARVES */}
+        <section id="our-collection" className="py-12 md:py-16 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-2xl md:text-3xl font-light text-stone-900 tracking-wider uppercase">
-                OUR SHOES
+                OUR SCARVES
               </h2>
               <Link
                 href="/products"
@@ -178,7 +182,7 @@ export default async function HomePage() {
 
             {/* عرض مدمج: كرتان متناسقتان على الموبايل و 4 على الشاشات الكبيرة */}
             <div className="flex overflow-x-auto pb-4 gap-3 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:pb-0">
-              {ourShoes.map((product, idx) => (
+              {ourCollection.map((product, idx) => (
                 <div
                   key={product.id}
                   className={`min-w-[44vw] max-w-[46vw] sm:min-w-[220px] snap-start shrink-0 ${
@@ -267,7 +271,6 @@ export default async function HomePage() {
   );
 }
 
-
 // import React from 'react';
 // import Image from 'next/image';
 // import Link from 'next/link';
@@ -291,9 +294,9 @@ export default async function HomePage() {
 //     tag: 'Artisanal Turkish • 145 cm',
 //     title: 'Pure Heritage',
 //     subtitle: 'Haute Élégançe',
-//     description: 'Discover timeless artistry and handcrafted Bursa shoes.',
+//     description: 'Discover timeless artistry and handcrafted Bursa scarves.',
 //     button_text: 'SHOP NOW',
-//     button_link: '#our-shoes',
+//     button_link: '#our-scarves',
 //   };
 //   let instagramPosts: any[] = [];
 
@@ -335,7 +338,7 @@ export default async function HomePage() {
 //     productsList = PRODUCTS;
 //   }
 
-//   const displayShoes = productsList;
+//   const displayScarves = productsList;
 
 //   // فلاتر الأقسام (New Arrivals & Hot Sales)
 //   const filteredNewArrivals = productsList.filter(
@@ -397,23 +400,23 @@ export default async function HomePage() {
 //           </div>
 //         </section>
 
-//         {/* 4. Main Catalog Section: "OUR SHOES" */}
-//         <section id="our-shoes" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         {/* 4. Main Catalog Section: "OUR SCARVES" */}
+//         <section id="our-scarves" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 //           <div className="text-center mb-12">
 //             <span className="text-xs font-semibold tracking-[0.25em] text-primary uppercase">
 //               SIGNATURE COLLECTION
 //             </span>
 //             <h2 className="font-serif text-3xl md:text-5xl font-light text-[#1A1A1A] tracking-wider mt-1 uppercase">
-//               OUR SHOES
+//               OUR SCARVES
 //             </h2>
 //             <div className="w-16 h-0.5 bg-primary mx-auto mt-3" />
 //             <p className="text-xs md:text-sm text-stone-500 max-w-lg mx-auto mt-3 font-light">
-//               Meticulously woven from 100% pure, each shoe tells a story of refined femininity and timeless Turkish craftsmanship.
+//               Meticulously woven from 100% pure, each scarf tells a story of refined femininity and timeless Turkish craftsmanship.
 //             </p>
 //           </div>
 
 //           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
-//             {displayShoes.map((product, idx) => (
+//             {displayScarves.map((product, idx) => (
 //               <ProductCard
 //                 key={product.id}
 //                 product={product}

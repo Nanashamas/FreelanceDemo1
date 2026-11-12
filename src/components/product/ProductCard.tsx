@@ -97,7 +97,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
         >
           <Image
             src={product.images?.flat || (product as any).image_flat || '/images/products/placeholder.jpg'}
-            alt={`${product.name} pure shoe flat-lay`}
+            alt={`${product.name} pure scarf flat-lay`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={priority}
@@ -116,7 +116,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           >
             <Image
               src={product.images.model || (product as any).image_model}
-              alt={`${product.name} pure shoe model drape`}
+              alt={`${product.name} pure scarf model drape`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"

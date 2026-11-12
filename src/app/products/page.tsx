@@ -11,21 +11,70 @@ import DeliveryTicker from '@/components/layout/DeliveryTicker';
 import CartDrawer from '@/components/cart/CartDrawer';
 import WishlistDrawer from '@/components/wishlist/WishlistDrawer';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 interface ProductsPageProps {
   searchParams: Promise<{ filter?: string; category?: string }>;
 }
 
 export default async function ProductsCatalogPage({ searchParams }: ProductsPageProps) {
+  const storeSlug = process.env.NEXT_PUBLIC_STORE_SLUG || 'shoes-demo';
   const resolvedParams = await searchParams;
   const filter = resolvedParams?.filter;
 
   let allProducts: Product[] = [];
+  let instagramData: {
+    handle: string;
+    url: string;
+    posts: Array<{
+      id?: number | string;
+      img?: string;
+      src?: string;
+      link?: string;
+      alt?: string;
+    }>;
+  } = {
+    handle: '@rahiksilk',
+    url: 'https://instagram.com',
+    posts: [],
+  };
 
   if (isSupabaseConfigured) {
     try {
+      const { data: settingsData } = await supabase
+        .from('site_settings')
+        .select('key, value')
+        .eq('store_slug', storeSlug);
+
+      if (settingsData && settingsData.length > 0) {
+        const igRecord = settingsData.find((s) => s.key === 'instagram_posts')?.value;
+        if (igRecord) {
+          let parsedIg = igRecord;
+          if (typeof parsedIg === 'string') {
+            try {
+              parsedIg = JSON.parse(parsedIg);
+            } catch (err) {
+              console.error('Failed to parse instagram_posts JSON string:', err);
+            }
+          }
+
+          if (Array.isArray(parsedIg)) {
+            instagramData.posts = parsedIg;
+          } else if (typeof parsedIg === 'object' && parsedIg !== null) {
+            instagramData = {
+              handle: parsedIg.handle || instagramData.handle,
+              url: parsedIg.url || instagramData.url,
+              posts: Array.isArray(parsedIg.posts) ? parsedIg.posts : [],
+            };
+          }
+        }
+      }
+
       const { data: dbProducts, error } = await supabase
         .from('products')
         .select('*')
+        .eq('store_slug', storeSlug)
         .order('created_at', { ascending: false });
 
       if (!error && dbProducts && dbProducts.length > 0) {
@@ -41,21 +90,19 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
   }
 
   let displayedProducts = allProducts;
-  let pageTitle = 'OUR SIGNATURE SHOES';
-  let pageSubtitle = 'Explore our full artisanal collection of handcrafted Turkish shoes';
+  let pageTitle = 'OUR SIGNATURE SCARVES';
+  let pageSubtitle = 'Explore our full artisanal collection of handcrafted silk & modal scarves';
 
   if (filter === 'new-arrivals') {
     displayedProducts = allProducts.filter((p: any) =>
       Boolean(p.is_new_arrival ?? p.newArrival ?? p.new_arrival)
     );
     pageTitle = 'NEW ARRIVALS';
-    // pageSubtitle = 'Newly released seasonal botanical patterns and fresh drops';
   } else if (filter === 'hot-sales') {
     displayedProducts = allProducts.filter((p: any) =>
       Boolean(p.is_hot_sale ?? p.hotSale ?? p.hot_sale)
     );
     pageTitle = 'HOT SALES';
-    // pageSubtitle = 'Client favorites in high demand • Limited quantities remaining';
   }
 
   return (
@@ -92,7 +139,7 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
         {/* شبكة بـ 3 أعمدة كبيرة وفخمة على اللابتوب (و2 على الموبايل) */}
         {displayedProducts.length === 0 ? (
           <div className="text-center py-24 text-stone-400 font-light">
-            No shoes found matching this selection.
+            No scarves found matching this selection.
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-x-8 gap-y-14">
@@ -103,7 +150,7 @@ export default async function ProductsCatalogPage({ searchParams }: ProductsPage
         )}
       </main>
 
-      <Footer />
+      <Footer instagramData={instagramData} />
       <CartDrawer />
       <WishlistDrawer />
     </>

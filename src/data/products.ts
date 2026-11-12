@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
   //   dimensions: '145 cm',
   //   origin: 'Made in Turkey',
   //   composition: 'Pure 100%',
-  //   description: 'An ethereal expression of flight and elegance. The Phoenix shoe combines delicate wisps of muted cerulean, warm apricot gold, and blush beige on a luminous ivory canvas. Finished with handcrafted rolled hems.',
+  //   description: 'An ethereal expression of flight and elegance. The Phoenix scarf combines delicate wisps of muted cerulean, warm apricot gold, and blush beige on a luminous ivory canvas. Finished with handcrafted rolled hems.',
   //   descriptionAr: 'تعبير أثيري عن النعومة والأناقة. يجمع فولار فينيكس بين لمسات الأزرق الهادئ والذهبي المشمشي على حرير طبيعي نقي 100%.',
   //   inStock: true,
   //   inventory: 2, // ONLY A FEW LEFT trigger
@@ -278,7 +278,7 @@ export const PRODUCTS: Product[] = [
   //   dimensions: '145 cm',
   //   origin: 'Made in Turkey',
   //   composition: 'Pure 100%',
-  //   description: 'The definitive pure black shoe. Featuring an ultra-subtle tone-on-tone jacquard weave with unparalleled satin sheen and weight.',
+  //   description: 'The definitive pure black scarf. Featuring an ultra-subtle tone-on-tone jacquard weave with unparalleled satin sheen and weight.',
   //   inStock: true,
   //   inventory: 14,
   //   images: {
@@ -351,16 +351,16 @@ export const PRODUCTS: Product[] = [
 
 export const FAQS = [
   // {
-  //   question: 'Is Shoes Shop really 100% pure?',
-  //   answer: 'Yes, absolutely. Every Shoes Shop shoe is crafted from 100% genuine Mulberry twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
+  //   question: 'Is Rahik Silk really 100% pure?',
+  //   answer: 'Yes, absolutely. Every Rahik Silk scarf is crafted from 100% genuine Mulberry twill, woven to provide a luxurious drape, breathable lightweight feel, and natural luminescence that mimics sunlight on water.',
   // },
   {
-    question: 'Where are the shoes made?',
-    answer: 'Our shoes are proudly made in historic ateliers in Bursa, Turkey, renowned worldwide for centuries of weaving mastery, vibrant pigment stability, and delicate hand-rolled hems.',
+    question: 'Where are the scarves made?',
+    answer: 'Our scarves are proudly made in historic ateliers in Bursa, Turkey, renowned worldwide for centuries of weaving mastery, vibrant pigment stability, and delicate hand-rolled hems.',
   },
   // {
-  //   question: 'What size are the shoes?',
-  //   answer: 'Our signature shoe measures an expansive. This generous size allows for diverse styling: full wrap headwear, draped shoulder stole, neck tie, or evening shawl.',
+  //   question: 'What size are the scarves?',
+  //   answer: 'Our signature scarf measures an expansive. This generous size allows for diverse styling: full wrap headwear, draped shoulder stole, neck tie, or evening shawl.',
   // },
   // {
   //   question: 'Will slip?',
@@ -368,10 +368,10 @@ export const FAQS = [
   // },
   {
     question: 'Will the color look exactly like the photos?',
-    answer: 'We photograph all shoes under calibrated neutral studio lighting to accurately reflect the true tones and radiant sheen. Note that minor differences may occur depending on your screen settings.',
+    answer: 'We photograph all scarves under calibrated neutral studio lighting to accurately reflect the true tones and radiant sheen. Note that minor differences may occur depending on your screen settings.',
   },
   // {
-  //   question: 'How do I wash my Shoes Shop shoe?',
+  //   question: 'How do I wash my Rahik Silk scarf?',
   //   answer: 'We recommend dry cleaning or gentle hand-washing in cool water using gentle detergent. Never wring or bleach. Lay flat to dry away from direct sunlight, and iron gently on the reverse while slightly damp.',
   // },
   // {
@@ -388,14 +388,14 @@ export const FAQS = [
   },
   {
     question: 'Can I exchange or return my order?',
-    answer: 'To uphold the highest hygiene and purity standards for intimate wearable, returns and exchanges are not permitted once received. Every shoe undergoes strict quality control and hand inspection prior to dispatch.',
+    answer: 'To uphold the highest hygiene and purity standards for intimate wearable, returns and exchanges are not permitted once received. Every scarf undergoes strict quality control and hand inspection prior to dispatch.',
   },
   {
     question: 'What if I receive the wrong or damaged item?',
     answer: 'In the rare case of transit damage or shipment discrepancy, reach out to our WhatsApp concierge within 24 hours with photos, and we will immediately dispatch an expedited replacement.',
   },
   // {
-  //   question: 'Why is the shoe I wanted already sold out?',
+  //   question: 'Why is the scarf I wanted already sold out?',
   //   answer: 'Our collections are produced in limited boutique batches to ensure unique exclusivity and immaculate craftsmanship. Popular patterns often sell out quickly.',
   // },
   // {
@@ -403,7 +403,7 @@ export const FAQS = [
   //   answer: 'Some signature patterns are restocked seasonally, while limited artistic editions are permanently archived. You can click "Add to Wishlist" or message our WhatsApp team to be notified of re-releases.',
   // },
   // {
-  //   question: 'Can I shop through the Shoes Shop App?',
-  //   answer: 'Yes! Download the Shoes Shop App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
+  //   question: 'Can I shop through the Rahik Silk App?',
+  //   answer: 'Yes! Download the Rahik Silk App on iOS and Android for VIP early access to new releases, push notifications on restocks, and 1-tap checkout.',
   // },
 ];

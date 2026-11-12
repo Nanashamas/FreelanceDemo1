@@ -34,7 +34,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           <div className="flex items-center justify-between pb-6 border-b border-[#EAE6DF]">
             <div>
               <div className="font-serif text-2xl font-light tracking-[0.15em] text-[#1A1A1A]">
-                SHOES SHOP
+                RAHIK SILK
               </div>
               <p className="text-[10px] text-primary tracking-widest uppercase mt-0.5">
                 Stories Woven in
@@ -101,7 +101,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           <nav className="space-y-4 pt-2">
             {[
               { href: '/', label: 'HOME', labelAr: 'الرئيسية' },
-              { href: '/#our-shoes', label: 'OUR SHOES', labelAr: 'مجموعتنا' },
+              { href: '/#our-scarves', label: 'OUR SCARVES', labelAr: 'مجموعتنا' },
               { href: '/#new-arrivals', label: 'NEW ARRIVALS', labelAr: 'وصل حديثاً' },
               { href: '/#about', label: 'ABOUT', labelAr: 'عنا ' },
               { href: '/#faq', label: 'FREQUENTLY ASKED QUESTIONS', labelAr: 'الأسئلة الشائعة' },
@@ -132,7 +132,7 @@ export default function MobileNavDrawer({ isOpen, onClose }: MobileNavDrawerProp
           </div>
 
           <a
-            href="https://wa.me/96170000000?text=Hello%20Shoes Shop%20Shoe%2C%20I%20have%20an%20inquiry%20about%20your%20shoes"
+            href="https://wa.me/96170000000?text=Hello%20Rahik%20Silk%2C%20I%20have%20an%20inquiry%20about%20your%20scarves"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2 py-3 rounded-md bg-[#25D366] text-white font-medium text-xs tracking-wide shadow-sm hover:bg-[#1EBE5D] transition-colors"

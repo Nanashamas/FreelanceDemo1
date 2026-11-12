@@ -7,8 +7,8 @@ import CartDrawer from '@/components/cart/CartDrawer';
 import WishlistDrawer from '@/components/wishlist/WishlistDrawer';
 
 export const metadata = {
-  title: 'Log in | Shoes Shop',
-  description: 'Log in with your WhatsApp mobile number or email to manage your Shoes Shop orders and wishlist.',
+  title: 'Log in | Rahik Silk',
+  description: 'Log in with your WhatsApp mobile number or email to manage your Rahik Silk orders and wishlist.',
 };
 
 export default function LoginPage() {

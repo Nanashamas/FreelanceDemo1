@@ -97,8 +97,8 @@ export default function PDPClient({ product, relatedProducts }: PDPClientProps) 
             <span>Home</span>
           </Link>
           <span>/</span>
-          <Link href="/#our-shoes" className="hover:text-primary transition-colors">
-            Our Shoes
+          <Link href="/#our-scarves" className="hover:text-primary transition-colors">
+            Our Scarves
           </Link>
           <span>/</span>
           <span className="text-stone-900 font-medium truncate">{product.name}</span>

@@ -57,7 +57,7 @@ export default function CartDrawer() {
       )
       .join('%0A');
 
-    const msg = `*SHOES SHOP - NEW ORDER INQUIRY*%0A------------------------------%0A${itemsText}%0A------------------------------%0A*Subtotal:* $${subtotal.toFixed(
+    const msg = `*RAHIK SILK - NEW ORDER INQUIRY*%0A------------------------------%0A${itemsText}%0A------------------------------%0A*Subtotal:* $${subtotal.toFixed(
       2
     )}%0A*Destination:* ${selectedShippingZone.name} ($${shippingCost.toFixed(
       2
@@ -161,13 +161,13 @@ export default function CartDrawer() {
                 Your Bag is Empty
               </h3>
               <p className="text-xs text-stone-500 max-w-xs leading-relaxed">
-                Explore our signature 100% Turkish shoes and discover timeless elegance.
+                Explore our signature 100% Turkish scarves and discover timeless elegance.
               </p>
               <button
                 onClick={closeCart}
                 className="px-6 py-2.5 rounded bg-primary hover:bg-[#88795c] text-[#fefefb] text-xs font-semibold tracking-wider uppercase transition-colors"
               >
-                Browse Our Shoes
+                Browse Our Scarves
               </button>
             </div>
           ) : (
@@ -196,7 +196,7 @@ export default function CartDrawer() {
                   <div className="relative w-16 h-16 rounded overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
                     <Image
                       src={imageSrc}
-                      alt={item.product.name || 'shoe'}
+                      alt={item.product.name || 'scarf'}
                       fill
                       className="object-cover"
                     />

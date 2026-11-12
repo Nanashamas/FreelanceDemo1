@@ -162,7 +162,7 @@ export default function AdminPage() {
       dimensions,
       origin,
       composition,
-      description: description.trim() || 'Exquisite 100% Turkish Bursa shoe with hand-rolled hems.',
+      description: description.trim() || 'Exquisite 100% Turkish Bursa scarf with hand-rolled hems.',
       description_ar: descriptionAr.trim() || null,
       in_stock: parseInt(inventory, 10) > 0,
       inventory: parseInt(inventory, 10) || 10,
@@ -248,10 +248,10 @@ export default function AdminPage() {
                 <span>Boutique Catalog Manager</span>
               </div>
               <h1 className="text-3xl font-bold font-serif text-stone-900 mt-1">
-                Shoes Shop Admin
+                Rahik Silk Admin
               </h1>
               <p className="text-xs text-stone-500 mt-1">
-                Upload shoe collections, update live inventory, and manage product listings.
+                Upload scarf collections, update live inventory, and manage product listings.
               </p>
             </div>
 
@@ -313,10 +313,10 @@ export default function AdminPage() {
               <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-sm border border-[#E5E7EB] shadow-sm">
                 <h2 className="text-xl font-bold font-serif text-stone-900 mb-1 flex items-center gap-2">
                   <PlusCircle className="w-5 h-5 text-primary" />
-                  <span>Add New Shoe</span>
+                  <span>Add New Scarf</span>
                 </h2>
                 <p className="text-xs text-stone-500 mb-6">
-                  Fill in the details to immediately publish a new shoe to the website.
+                  Fill in the details to immediately publish a new scarf to the website.
                 </p>
 
                 {statusMessage && (
